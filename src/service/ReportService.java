@@ -57,3 +57,7 @@ public class ReportService {
         return new AppointmentDistributionReport(start, end, pct);
     }
 }
+
+
+
+
