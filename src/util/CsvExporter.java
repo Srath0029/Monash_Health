@@ -15,8 +15,7 @@ public class CsvExporter {
             
             bw.write("Suburb,StartDate,EndDate,TotalPatients");
             bw.newLine();
-            
-         
+                 
             bw.write(String.join(",",
                 rpt.getClinicSuburb(),
                 rpt.getStartDate().toString(),
@@ -24,8 +23,7 @@ public class CsvExporter {
                 String.valueOf(rpt.getNumberOfPatients())
             ));
             bw.newLine();
-            
-            
+              
             bw.write("Hour,Count");
             bw.newLine();
             for (TimeSlot ts : rpt.getPeakHours()) {
