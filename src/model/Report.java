@@ -8,7 +8,8 @@ import java.util.Map;
 import java.io.IOException;
 
 public class Report {
-    private String reportType;            
+    // Field declarations alignment
+    private String reportType;
     private LocalDate startDate;
     private LocalDate endDate;
     private String clinicSuburb;
@@ -19,8 +20,14 @@ public class Report {
 
     public Report() {}
 
-    public String getReportType() { return reportType; }
-    public void setReportType(String reportType) { this.reportType = reportType; }
+    // Getter/setter alignment
+    public String getReportType() { 
+        return reportType; 
+    }
+    
+    public void setReportType(String reportType) { 
+        this.reportType = reportType; 
+    }
     public LocalDate getStartDate() { return startDate; }
     public void setStartDate(LocalDate startDate) { this.startDate = startDate; }
     public LocalDate getEndDate() { return endDate; }
