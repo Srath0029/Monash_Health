@@ -26,7 +26,6 @@ public class ReportService {
             .filter(a -> !a.getDate().isBefore(start) 
                 && !a.getDate().isAfter(end))
             .collect(Collectors.toList());
-
         
         rpt.setPeakHours(filtered.stream()
             .collect(Collectors.groupingBy(
