@@ -1,5 +1,9 @@
 // AppointmentManager.java
+import java.util.List;
+import java.util.ArrayList;
 public class AppointmentManager {
+
+
 
     public boolean updateGPCapacity(String gpName, int newCapacity) {
         GP gp = MockDatabase.findGPByName(gpName);
