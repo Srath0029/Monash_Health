@@ -1,17 +1,16 @@
-package mpms.service;
+package service;
 
-import mpms.model.Appointment;
-import mpms.model.Report;
-import mpms.model.AppointmentDistributionReport;
-import mpms.model.TimeSlot;
-import mpms.repository.ClinicRepository;
+import model.Appointment;
+import model.Report;
+import model.AppointmentDistributionReport;
+import model.TimeSlot;
 
 import java.time.LocalDate;
 import java.util.*;
 import java.util.stream.Collectors;
 
 /**
- * 报表服务：实现 Feature 4.2（按诊所统计）和 Feature 4.3（按就诊原因分布）
+ * ReportService: implements Feature 4.2 (ClinicReport) and Feature 4.3 (ReasonReport)
  */
 public class ReportService {
     private final List<Appointment> appointments;
@@ -21,44 +20,37 @@ public class ReportService {
     }
 
     /**
-     * Feature 4.2：按诊所统计患者数与预约数，计算高峰时段
-     * @param clinicId   诊所标识（ID）
-     * @param startDate  查询开始日期
-     * @param endDate    查询结束日期
-     * @return 填充完毕的 Report 对象
+     * Feature 4.2: generate clinic report by suburb (clinicId is suburb name)
      */
-    public Report generateClinicReport(String clinicId,
+    public Report generateClinicReport(String clinicSuburb,
                                        LocalDate startDate,
                                        LocalDate endDate) {
-        // 1) 根据 clinicId 获取诊所郊区
-        String suburb = ClinicRepository.findById(clinicId).getSuburb();
-        
-        // 2) 过滤指定诊所和日期范围的预约记录
+        // filter by suburb and date range
         List<Appointment> filtered = appointments.stream()
-            .filter(a -> a.getClinicSuburb().equalsIgnoreCase(suburb))
+            .filter(a -> a.getClinicSuburb().equalsIgnoreCase(clinicSuburb))
             .filter(a -> !a.getDate().isBefore(startDate) && !a.getDate().isAfter(endDate))
             .collect(Collectors.toList());
 
-        // 3) 统计总预约数和唯一患者数
         int totalAppointments = filtered.size();
         int totalPatients = (int) filtered.stream()
             .map(Appointment::getPatientId)
             .distinct()
             .count();
 
-        // 4) 计算前 3 高峰时段（按小时聚合）
+        // compute top 3 peak hours
         List<TimeSlot> peakHours = filtered.stream()
-            .collect(Collectors.groupingBy(a -> a.getTime().getHour(), Collectors.counting()))
+            .collect(Collectors.groupingBy(
+                a -> a.getTime().getHour(), Collectors.counting()))
             .entrySet().stream()
-            .sorted(Map.Entry.<Integer, Long>comparingByValue(Comparator.reverseOrder()))
+            .sorted(Map.Entry.<Integer,Long>comparingByValue(Comparator.reverseOrder()))
             .limit(3)
             .map(e -> new TimeSlot(e.getKey(), e.getValue().intValue()))
             .collect(Collectors.toList());
 
-        // 5) 封装并返回 Report
+        // construct report
         Report rpt = new Report();
         rpt.setReportType("ClinicReport");
-        rpt.setClinicSuburb(suburb);
+        rpt.setClinicSuburb(clinicSuburb);
         rpt.setStartDate(startDate);
         rpt.setEndDate(endDate);
         rpt.setNumberOfAppointments(totalAppointments);
@@ -68,30 +60,23 @@ public class ReportService {
     }
 
     /**
-     * Feature 4.3：按就诊原因分布统计百分比
-     * @param startDate  查询开始日期
-     * @param endDate    查询结束日期
-     * @return 包含 reason→percentage 映射的 AppointmentDistributionReport
+     * Feature 4.3: generate reason distribution report
      */
     public AppointmentDistributionReport generateReasonReport(LocalDate startDate,
                                                               LocalDate endDate) {
-        // 1) 过滤指定日期范围的预约记录
         List<Appointment> filtered = appointments.stream()
             .filter(a -> !a.getDate().isBefore(startDate) && !a.getDate().isAfter(endDate))
             .collect(Collectors.toList());
         int total = filtered.size();
 
-        // 2) 按 reason 聚合计数
         Map<String, Long> counts = filtered.stream()
             .collect(Collectors.groupingBy(Appointment::getReason, Collectors.counting()));
 
-        // 3) 计算占比并保持插入顺序
         Map<String, Double> percentages = new LinkedHashMap<>();
         counts.forEach((reason, cnt) ->
             percentages.put(reason, cnt * 100.0 / total)
         );
 
-        // 4) 返回报表对象
         return new AppointmentDistributionReport(startDate, endDate, percentages);
     }
 }

@@ -1,14 +1,18 @@
-package mpms.model;
+package model;
 
 import java.time.LocalDate;
 import java.time.LocalTime;
 
+/**
+ * 预约记录实体类
+ */
 public class Appointment {
+    private String appointmentId;
+    private String patientId;
     private String gpName;
     private LocalDate date;
     private LocalTime time;
     private String clinicSuburb;
-    private String status;
     private int duration;
     private String reason;
     private String status;
@@ -35,43 +39,100 @@ public class Appointment {
         this.status        = status;
         this.penalty       = penalty;
     }
-    
-    public String getAppointmentId() { return appointmentId; }
-    public void setAppointmentId(String appointmentId) { this.appointmentId = appointmentId; }
 
-    public String getPatientId() { return patientId; }
-    public void setPatientId(String patientId) { this.patientId = patientId; }
+    public String getAppointmentId() {
+        return appointmentId;
+    }
 
-    public String getGpName() { return gpName; }
-    public void setGpName(String gpName) { this.gpName = gpName; }
+    public void setAppointmentId(String appointmentId) {
+        this.appointmentId = appointmentId;
+    }
 
-    public LocalDate getDate() { return date; }
-    public void setDate(LocalDate date) { this.date = date; }
+    public String getPatientId() {
+        return patientId;
+    }
 
-    public LocalTime getTime() { return time; }
-    public void setTime(LocalTime time) { this.time = time; }
+    public void setPatientId(String patientId) {
+        this.patientId = patientId;
+    }
 
-    public String getClinicSuburb() { return clinicSuburb; }
-    public void setClinicSuburb(String clinicSuburb) { this.clinicSuburb = clinicSuburb; }
+    public String getGpName() {
+        return gpName;
+    }
 
-    public int getDuration() { return duration; }
-    public void setDuration(int duration) { this.duration = duration; }
+    public void setGpName(String gpName) {
+        this.gpName = gpName;
+    }
 
-    public String getReason() { return reason; }
-    public void setReason(String reason) { this.reason = reason; }
+    public LocalDate getDate() {
+        return date;
+    }
 
-    public String getStatus() { return status; }
-    public void setStatus(String status) { this.status = status; }
+    public void setDate(LocalDate date) {
+        this.date = date;
+    }
 
-    public float getPenalty() { return penalty; }
-    public void setPenalty(float penalty) { this.penalty = penalty; }
+    public LocalTime getTime() {
+        return time;
+    }
+
+    public void setTime(LocalTime time) {
+        this.time = time;
+    }
+
+    public String getClinicSuburb() {
+        return clinicSuburb;
+    }
+
+    public void setClinicSuburb(String clinicSuburb) {
+        this.clinicSuburb = clinicSuburb;
+    }
+
+    public int getDuration() {
+        return duration;
+    }
+
+    public void setDuration(int duration) {
+        this.duration = duration;
+    }
+
+    public String getReason() {
+        return reason;
+    }
+
+    public void setReason(String reason) {
+        this.reason = reason;
+    }
+
+    public String getStatus() {
+        return status;
+    }
+
+    public void setStatus(String status) {
+        this.status = status;
+    }
+
+    public float getPenalty() {
+        return penalty;
+    }
+
+    public void setPenalty(float penalty) {
+        this.penalty = penalty;
+    }
 
     @Override
     public String toString() {
-        return String.format(
-            "Appointment[%s] Patient=%s, GP=%s, Clinic=%s, Date=%s %s, Duration=%d, Reason=%s, Status=%s",
-            appointmentId, patientId, gpName, clinicSuburb,
-            date, time, duration, reason, status
-        );
+        return "Appointment{" +
+               "appointmentId='" + appointmentId + '\'' +
+               ", patientId='" + patientId + '\'' +
+               ", gpName='" + gpName + '\'' +
+               ", clinicSuburb='" + clinicSuburb + '\'' +
+               ", date=" + date +
+               ", time=" + time +
+               ", duration=" + duration +
+               ", reason='" + reason + '\'' +
+               ", status='" + status + '\'' +
+               ", penalty=" + penalty +
+               '}';
     }
 }

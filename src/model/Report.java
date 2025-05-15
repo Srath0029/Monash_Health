@@ -1,7 +1,7 @@
-package mpms.model;
+package model;
 
-import mpms.repository.AppointmentRepository;
-import mpms.service.ReportService;
+import repository.AppointmentRepository;
+import service.ReportService;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Map;
@@ -76,7 +76,7 @@ public class Report {
             return String.format(
                 "=== Clinic Report ===%n" +
                 "Suburb: %s%n" +
-                "Period: %s ～ %s%n" +
+                "Period: %s - %s%n" +
                 "Total Patients: %d%n" +
                 "Total Appointments: %d%n" +
                 "Peak Hours: %s%n",
@@ -86,7 +86,7 @@ public class Report {
         } else {
             return String.format(
                 "=== Reason Distribution Report ===%n" +
-                "Period: %s ～ %s%n" +
+                "Period: %s - %s%n" +
                 "Top Reason Percentage: %.2f%%%n",
                 startDate, endDate, reasonPercent
             );

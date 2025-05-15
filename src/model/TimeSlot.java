@@ -1,4 +1,4 @@
-package mpms.model;
+package model;
 
 /**
  * 简单时段模型：用于报表高峰时段统计
@@ -19,6 +19,6 @@ public class TimeSlot {
 
     @Override
     public String toString() {
-        return String.format("%02d:00–%02d:00 (%d)", hour, (hour+1)%24, count);
+        return String.format("%02d:00 - %02d:00 (%d)", hour, (hour+1)%24, count);
     }
 }

@@ -1,6 +1,6 @@
-package mpms.repository;
+package repository;
 
-import mpms.model.Clinic;
+import model.Clinic;
 import java.io.*;
 import java.nio.file.*;
 import java.util.*;

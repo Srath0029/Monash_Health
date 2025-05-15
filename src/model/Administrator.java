@@ -1,4 +1,4 @@
-package mpms.model;
+package model;
 
 public class Administrator extends User {
     public Administrator(String email, String password,
