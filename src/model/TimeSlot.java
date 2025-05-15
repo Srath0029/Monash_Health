@@ -1,4 +1,4 @@
-package mpms.model;
+package model;
 
 /**
  * 简单时段模型：用于报表高峰时段统计

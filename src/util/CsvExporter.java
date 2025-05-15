@@ -1,6 +1,6 @@
-package mpms.util;
+package util;
 
-import mpms.model.*;
+import model.*;
 import java.nio.file.Path;
 import java.io.BufferedWriter;
 import java.nio.file.Files;

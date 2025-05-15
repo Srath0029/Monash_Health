@@ -1,7 +1,7 @@
-package mpms.model;
+package model;
 
-import mpms.repository.AppointmentRepository;
-import mpms.service.ReportService;
+import repository.AppointmentRepository;
+import service.ReportService;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Map;

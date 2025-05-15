@@ -1,10 +1,10 @@
-package mpms.service;
+package service;
 
-import mpms.model.Appointment;
-import mpms.model.Report;
-import mpms.model.AppointmentDistributionReport;
-import mpms.model.TimeSlot;
-import mpms.repository.ClinicRepository;
+import model.Appointment;
+import model.Report;
+import model.AppointmentDistributionReport;
+import model.TimeSlot;
+import repository.ClinicRepository;
 
 import java.time.LocalDate;
 import java.util.*;
