@@ -19,8 +19,8 @@ import java.util.List;
  */
 public class AppointmentRepository {
     private final Path csvPath;
-    private static final DateTimeFormatter DATE_FMT = DateTimeFormatter.ofPattern("yyyy-MM-dd");
-    private static final DateTimeFormatter TIME_FMT = DateTimeFormatter.ofPattern("HH:mm");
+    private static final DateTimeFormatter DATE_FMT = DateTimeFormatter.ofPattern("yyyy-M-d");
+    private static final DateTimeFormatter TIME_FMT = DateTimeFormatter.ofPattern("H:mm");
 
     /**
      * @param csvPath CSV 文件的完整路径或相对路径
@@ -36,7 +36,7 @@ public class AppointmentRepository {
      */
     public List<Appointment> loadAll() throws IOException {
         if (!Files.exists(csvPath)) {
-            throw new IOException("找不到文件: " + csvPath.toAbsolutePath());
+            throw new IOException("Can not find: " + csvPath.toAbsolutePath());
         }
 
         List<Appointment> list = new ArrayList<>();
