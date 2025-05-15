@@ -15,7 +15,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * 仓储类：从任意 CSV 路径加载所有 Appointment
+ * Repositoryclass: Load all Appointments from any CSV path
  */
 public class AppointmentRepository {
     private final Path csvPath;
@@ -23,15 +23,15 @@ public class AppointmentRepository {
     private static final DateTimeFormatter TIME_FMT = DateTimeFormatter.ofPattern("H:mm");
 
     /**
-     * @param csvPath CSV 文件的完整路径或相对路径
+     * @param csvPath Full or relative path to the CSV file
      */
     public AppointmentRepository(String csvPath) {
         this.csvPath = Paths.get(csvPath);
     }
 
     /**
-     * 读取 CSV（带表头），将每行解析为 Appointment 对象
-     * CSV 列必须为：
+     * Reads CSV (with header), parses each row intoan Appointment object
+     * CSV columns must be:
      * AppointmentID,PatientID,GPName,ClinicSuburb,Date,Time,Duration,Reason,Status
      */
     public List<Appointment> loadAll() throws IOException {
@@ -41,7 +41,7 @@ public class AppointmentRepository {
 
         List<Appointment> list = new ArrayList<>();
         try (BufferedReader br = Files.newBufferedReader(csvPath)) {
-            // 跳过表头
+            // Skip header
             String line = br.readLine();
             while ((line = br.readLine()) != null) {
                 String[] cols = line.split(",", -1);
@@ -55,7 +55,7 @@ public class AppointmentRepository {
                     Integer.parseInt(cols[6]),     // Duration
                     cols[7],                       // Reason
                     cols[8],                       // Status
-                    0f                             // Penalty 简化为 0
+                    0f                             // Penalty simplified to 0
                 );
                 list.add(appt);
             }

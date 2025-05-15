@@ -1,7 +1,7 @@
 package model;
 
 /**
- * 简单时段模型：用于报表高峰时段统计
+ * Simple Time Period Model: For Reporting Peak HourStatistics
  */
 public class TimeSlot {
     private int hour;

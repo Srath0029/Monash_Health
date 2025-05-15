@@ -6,5 +6,5 @@ public class Administrator extends User {
                          String mobileNumber) {
         super(email, password, firstName, lastName, mobileNumber);
     }
-    // 无额外字段
+
 }

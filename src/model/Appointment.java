@@ -4,7 +4,7 @@ import java.time.LocalDate;
 import java.time.LocalTime;
 
 /**
- * 预约记录实体类
+ * Appointment Record Entity Class
  */
 public class Appointment {
     private String appointmentId;
