@@ -9,30 +9,69 @@ public class Appointment {
     private LocalTime time;
     private String clinicSuburb;
     private String status;
+    private int duration;
+    private String reason;
+    private String status;
     private float penalty;
 
-    public Appointment(String gpName,
-                       LocalDate date, LocalTime time,
+    public Appointment(String appointmentId,
+                       String patientId,
+                       String gpName,
+                       LocalDate date,
+                       LocalTime time,
                        String clinicSuburb,
-                       String status, float penalty) {
-        this.gpName       = gpName;
-        this.date         = date;
-        this.time         = time;
-        this.clinicSuburb = clinicSuburb;
-        this.status       = status;
-        this.penalty      = penalty;
+                       int duration,
+                       String reason,
+                       String status,
+                       float penalty) {
+        this.appointmentId = appointmentId;
+        this.patientId     = patientId;
+        this.gpName        = gpName;
+        this.date          = date;
+        this.time          = time;
+        this.clinicSuburb  = clinicSuburb;
+        this.duration      = duration;
+        this.reason        = reason;
+        this.status        = status;
+        this.penalty       = penalty;
     }
+    
+    public String getAppointmentId() { return appointmentId; }
+    public void setAppointmentId(String appointmentId) { this.appointmentId = appointmentId; }
+
+    public String getPatientId() { return patientId; }
+    public void setPatientId(String patientId) { this.patientId = patientId; }
 
     public String getGpName() { return gpName; }
     public void setGpName(String gpName) { this.gpName = gpName; }
+
     public LocalDate getDate() { return date; }
     public void setDate(LocalDate date) { this.date = date; }
+
     public LocalTime getTime() { return time; }
     public void setTime(LocalTime time) { this.time = time; }
+
     public String getClinicSuburb() { return clinicSuburb; }
     public void setClinicSuburb(String clinicSuburb) { this.clinicSuburb = clinicSuburb; }
+
+    public int getDuration() { return duration; }
+    public void setDuration(int duration) { this.duration = duration; }
+
+    public String getReason() { return reason; }
+    public void setReason(String reason) { this.reason = reason; }
+
     public String getStatus() { return status; }
     public void setStatus(String status) { this.status = status; }
+
     public float getPenalty() { return penalty; }
     public void setPenalty(float penalty) { this.penalty = penalty; }
+
+    @Override
+    public String toString() {
+        return String.format(
+            "Appointment[%s] Patient=%s, GP=%s, Clinic=%s, Date=%s %s, Duration=%d, Reason=%s, Status=%s",
+            appointmentId, patientId, gpName, clinicSuburb,
+            date, time, duration, reason, status
+        );
+    }
 }
