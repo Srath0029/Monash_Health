@@ -21,6 +21,7 @@ public class Appointment {
      * @param durationMinutes the duration of the appointment in minutes
      * @param reason          the reason for the appointment
      */
+    
     public Appointment(Clinic clinic, GP gp, LocalDateTime startTime, int durationMinutes, String reason) {
         this.clinic = clinic;
         this.gp = gp;
@@ -58,6 +59,23 @@ public class Appointment {
         this.patient = patient;
         this.status = "Booked";
     }
+
+    /**
+     * Sets the status of the appointment.
+    *
+    * @param status the new status to set
+    */
+    public void setStatus(String status) {
+    this.status = status;
+    }
+
+    /**
+    * Cancels the appointment by setting status to cancelled by patient.
+    */
+    public void cancelByPatient() {
+    this.status = "Cancelled by Patient";
+    }
+
 
     /**
      * Returns the clinic where the appointment is scheduled.
@@ -120,6 +138,35 @@ public class Appointment {
      */
     public String getStatus() {
         return status;
+    }
+
+    /**
+    * Checks if the appointment is upcoming (booked and in the future).
+    *
+    * @return true if the appointment is upcoming, false otherwise
+    */
+    public boolean isUpcoming() {
+        return "Booked".equals(status) && startTime.isAfter(java.time.LocalDateTime.now());
+    }
+
+    /**
+    * Checks if the appointment is in the past or cancelled.
+    *
+    * @return true if the appointment is previous, false otherwise
+    */
+    public boolean isPrevious() {
+        return startTime.isBefore(java.time.LocalDateTime.now()) || 
+           status.contains("Cancelled") || 
+           "Attended".equals(status);
+    }
+
+    /**
+    * Gets the formatted date and time for display.
+    *
+    * @return formatted date and time string
+    */
+    public String getFormattedDateTime() {
+        return startTime.format(java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy hh:mm a"));
     }
 
     /**
