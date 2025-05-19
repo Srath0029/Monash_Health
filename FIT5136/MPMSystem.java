@@ -90,9 +90,8 @@ public class MPMSystem {
             System.out.println("[1] Appointment Booking");
             System.out.println("[2] My Appointments");
             System.out.println("[3] Patient Profile");
-            System.out.println("[4] Inbox Centre");
             System.out.println("[B] Logout");
-            System.out.print("\nEnter your choice [1-4] or B to logout: ");
+            System.out.print("\nEnter your choice [1-3] or B to logout: ");
 
             String choice = scanner.nextLine().trim();
 
@@ -109,11 +108,10 @@ public class MPMSystem {
                     showMyAppointments(patient);
                     break;
                 case "3":
-                case "4":
                     System.out.println("Functionality not implemented yet.\n");
                     break;
                 default:
-                    System.out.println("Invalid choice. Please enter 1-4 or B.\n");
+                    System.out.println("Invalid choice. Please enter 1-3 or B.\n");
             }
         }
     }
@@ -232,7 +230,7 @@ public class MPMSystem {
             if (choice.equalsIgnoreCase("B")) {
                 return 0;
             } else if (choice.equalsIgnoreCase("F")) {
-                // 返回修改过滤器
+                // return filter
                 return 1;
             }
 
