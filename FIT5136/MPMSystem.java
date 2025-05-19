@@ -322,46 +322,75 @@ public class MPMSystem {
     }
 
     /**
-     * Show patient's appointments screen
-     * @param patient patient
-     */
+    * Show patient's appointments screen with enhanced functionality
+    * @param patient patient
+    */
     private static void showMyAppointments(Patient patient) {
-
-        List<Appointment> myAppointments = appController.getAppointmentsByPatient(patient);
-
-        if (myAppointments == null || myAppointments.isEmpty()) {
-            System.out.println("You have no appointments booked.");
-            return;
-        }
-
         while (true) {
             System.out.println("=================================================");
             System.out.println("My Appointments");
             System.out.println("=================================================");
-
-            for (int i = 0; i < myAppointments.size(); i++) {
-                Appointment appt = myAppointments.get(i);
-                String apptDate = appt.getStartTime().format(java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy"));
-                String apptTime = appt.getStartTime().format(java.time.format.DateTimeFormatter.ofPattern("hh:mm a"));
-                System.out.printf("[%d] Clinic: %s | GP: %s\n    Date: %s | Time: %s | Duration: %d minutes\n    Status: %s | Suburb: %s\n",
-                        i + 1,
-                        appt.getClinic().getName(),
-                        appt.getGp().getName(),
-                        apptDate,
-                        apptTime,
-                        appt.getDurationMinutes(),
-                        appt.getStatus().toUpperCase(),
-                        appt.getClinic().getSuburb());
-            }
-            System.out.println("---------------------------------------------------------------------------------");
+            System.out.println("[1] Review Upcoming Appointments");
+            System.out.println("[2] Review Previous Appointments");
+            System.out.println("[3] Cancel Appointment");
             System.out.println("[B] Back to Patient Dashboard");
-            System.out.print("Enter B to return: ");
+            System.out.print("Enter your choice [1-3] or B: ");
 
-            String input = scanner.nextLine().trim();
-            if (input.equalsIgnoreCase("B")) {
+            String choice = scanner.nextLine().trim();
+
+            if (choice.equalsIgnoreCase("B")) {
                 break;
-            } else {
-                System.out.println("Invalid input. Please enter B to return.");
+            }
+
+            switch (choice) {
+                case "1":
+                    showUpcomingAppointments(patient);
+                    break;
+                case "2":
+                    showPreviousAppointments(patient);
+                    break;
+                case "3":
+                    cancelAppointmentScreen(patient);
+                    break;
+                default:
+                    System.out.println("Invalid choice. Please enter 1-3 or B.");
+            }
+        }
+    }
+
+    /**
+    * Show patient's appointments screen with enhanced functionality
+    * @param patient patient
+    */
+    private static void showMyAppointments(Patient patient) {
+        while (true) {
+            System.out.println("=================================================");
+            System.out.println("My Appointments");
+            System.out.println("=================================================");
+            System.out.println("[1] Review Upcoming Appointments");
+            System.out.println("[2] Review Previous Appointments");
+            System.out.println("[3] Cancel Appointment");
+            System.out.println("[B] Back to Patient Dashboard");
+            System.out.print("Enter your choice [1-3] or B: ");
+
+            String choice = scanner.nextLine().trim();
+
+            if (choice.equalsIgnoreCase("B")) {
+                break;
+            }
+
+            switch (choice) {
+                case "1":
+                    showUpcomingAppointments(patient);
+                    break;
+                case "2":
+                    showPreviousAppointments(patient);
+                    break;
+                case "3":
+                    cancelAppointmentScreen(patient);
+                    break;
+                default:
+                    System.out.println("Invalid choice. Please enter 1-3 or B.");
             }
         }
     }
