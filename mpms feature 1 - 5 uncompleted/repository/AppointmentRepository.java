@@ -1,4 +1,3 @@
-// src/main/java/mpms/repository/AppointmentRepository.java
 package repository;
 
 import entity.Appointment;

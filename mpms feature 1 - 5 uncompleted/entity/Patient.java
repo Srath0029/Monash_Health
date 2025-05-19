@@ -1,57 +1,64 @@
-package entity; // package entity;
+package entity;
+
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
 
 /**
- * Represents a patient user with additional personal details.
+ * Represents a patient user with comprehensive personal details and appointment tracking.
  */
 public class Patient extends User {
-    private String dob;      // Date of birth
-    private String gender;   // Gender of the patient
-    private String address;  // Residential address
+    private LocalDate dateOfBirth;
+    private String gender;
+    private String address;
+    private List<Appointment> appointments = new ArrayList<>();
 
-    /**
-     * Constructs a Patient instance with user details and patient-specific information.
-     *
-     * @param email        the patient's email address
-     * @param password     the patient's password
-     * @param firstName    the patient's first name
-     * @param lastName     the patient's last name
-     * @param mobileNumber the patient's mobile phone number
-     * @param dob          the patient's date of birth
-     * @param gender       the patient's gender
-     * @param address      the patient's residential address
-     */
     public Patient(String email, String password, String firstName, String lastName,
-                   String mobileNumber, String dob, String gender, String address) {
+                  String mobileNumber, LocalDate dateOfBirth, String gender, 
+                  String address) {
         super(email, password, firstName, lastName, mobileNumber);
-        this.dob = dob;
+        this.dateOfBirth = dateOfBirth;
         this.gender = gender;
         this.address = address;
     }
 
-    /**
-     * Gets the patient's date of birth.
-     *
-     * @return date of birth as a String
-     */
-    public String getDob() {
-        return dob;
+    // Enhanced date handling
+    public LocalDate getDateOfBirth() {
+        return dateOfBirth;
     }
 
-    /**
-     * Gets the patient's gender.
-     *
-     * @return gender as a String
-     */
+    public void setDateOfBirth(LocalDate dateOfBirth) {
+        this.dateOfBirth = dateOfBirth;
+    }
+
     public String getGender() {
         return gender;
     }
 
-    /**
-     * Gets the patient's residential address.
-     *
-     * @return address as a String
-     */
+    public void setGender(String gender) {
+        this.gender = gender;
+    }
+
     public String getAddress() {
         return address;
+    }
+
+    public void setAddress(String address) {
+        this.address = address;
+    }
+
+    // Appointment management
+    public List<Appointment> getAppointments() {
+        return new ArrayList<>(appointments);
+    }
+
+    public void addAppointment(Appointment appointment) {
+        if (appointment != null) {
+            this.appointments.add(appointment);
+        }
+    }
+
+    public void removeAppointment(Appointment appointment) {
+        this.appointments.remove(appointment);
     }
 }

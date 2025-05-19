@@ -1,190 +1,110 @@
-package entity; // package entity;
+package entity;
 
 import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+import java.util.Map;
 
 /**
- * Represents a medical appointment at a clinic with a general practitioner (GP).
+ * Unified appointment entity with enhanced validation and cancellation policies
+ * <mcsymbol name="Appointment" filename="Appointment.java" path="mpms feature 1 - 5 uncompleted/entity/Appointment.java" startline="5" type="class"></mcsymbol>
  */
 public class Appointment {
+    /** Unique appointment identifier */
+    private String appointmentId;
+    
+    /** Associated clinic */
     private Clinic clinic;
+    
+    /** Treating general practitioner */
     private GP gp;
+    
+    /** Scheduled start time */
     private LocalDateTime startTime;
+    
+    /** Appointment duration in minutes */
     private int durationMinutes;
+    
+    /** Reason for appointment */
     private String reason;
+    
+    /** Patient record (null if available) */
     private Patient patient;
+    
+    /** Current status (Available/Booked/Cancelled) */
     private String status;
+    
+    /** Cancellation penalty amount */
+    private float penalty;
 
     /**
-     * Constructs a new appointment.
-     *
-     * @param clinic          the clinic where the appointment takes place
-     * @param gp              the general practitioner for the appointment
-     * @param startTime       the start time of the appointment
-     * @param durationMinutes the duration of the appointment in minutes
-     * @param reason          the reason for the appointment
+     * Constructs a validated appointment instance
+     * @param clinic          Associated clinic
+     * @param gp              Treating GP
+     * @param startTime       Scheduled start time
+     * @param durationMinutes Duration in minutes (minimum 15)
+     * @param reason          Medical reason
+     * @param appointmentId  Unique identifier
+     * @param penalty         Cancellation penalty
      */
-    
-    public Appointment(Clinic clinic, GP gp, LocalDateTime startTime, int durationMinutes, String reason) {
+    public Appointment(Clinic clinic, GP gp, 
+                      LocalDateTime startTime, int durationMinutes,
+                      String reason, String appointmentId, float penalty) {
+        if (durationMinutes < 15) {
+            throw new IllegalArgumentException("Minimum booking duration is 15 minutes");
+        }
+        this.appointmentId = appointmentId;
         this.clinic = clinic;
         this.gp = gp;
         this.startTime = startTime;
         this.durationMinutes = durationMinutes;
         this.reason = reason;
+        this.penalty = penalty;
         this.status = "Available";
     }
 
     /**
-     * Checks if the appointment is currently available.
-     *
-     * @return true if the appointment is available, false otherwise
+     * Applies cancellation penalty policy based on timing
      */
-    public boolean isAvailable() {
-        return status.equals("Available");
+    public void applyCancellationPolicy() {
+        if (LocalDateTime.now().isAfter(startTime.minusHours(24))) {
+            this.penalty = 30.0f;
+        }
     }
 
     /**
-     * Checks if the appointment conflicts with a given time (exact match only).
-     *
-     * @param time the time to check
-     * @return true if the time conflicts (exact start time), false otherwise
+     * Checks if cancellation qualifies as late cancellation
+     * @return true if cancelled within 24hrs of appointment
      */
-    public boolean isConflictWith(LocalDateTime time) {
-        return startTime.equals(time);
+    public boolean isLateCancellation() {
+        return "Cancelled".equals(status) && 
+               LocalDateTime.now().isAfter(startTime.minusHours(24));
     }
 
     /**
-     * Books the appointment for a given patient.
-     *
-     * @param patient the patient booking the appointment
+     * Formats appointment details for display
+     * @return Formatted string representation
      */
-    public void book(Patient patient) {
-        this.patient = patient;
-        this.status = "Booked";
+    @Override
+    public String toString() {
+        return String.format("Appointment #%s | %s | %s - %s",
+                appointmentId,
+                startTime.format(DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm")),
+                gp.getName(),
+                clinic.getName());
     }
 
     /**
-     * Sets the status of the appointment.
-    *
-    * @param status the new status to set
-    */
-    public void setStatus(String status) {
-    this.status = status;
-    }
-
-    /**
-    * Cancels the appointment by setting status to cancelled by patient.
-    */
-    public void cancelByPatient() {
-    this.status = "Cancelled by Patient";
-    }
-
-
-    /**
-     * Returns the clinic where the appointment is scheduled.
-     *
-     * @return the clinic
+     * Converts appointment data for export
+     * @return Map of export-ready data
      */
-    public Clinic getClinic() {
-        return clinic;
+    public Map<String, Object> toExportMap() {
+        return Map.of(
+            "ID", appointmentId,
+            "Patient", patient != null ? patient.getFullName() : "N/A",
+            "GP", gp.getName(),
+            "Time", startTime.format(DateTimeFormatter.ISO_LOCAL_DATE_TIME),
+            "Status", status,
+            "Penalty", penalty
+        );
     }
-
-    /**
-     * Returns the general practitioner for this appointment.
-     *
-     * @return the GP
-     */
-    public GP getGp() {
-        return gp;
-    }
-
-    /**
-     * Returns the start time of the appointment.
-     *
-     * @return the start time
-     */
-    public LocalDateTime getStartTime() {
-        return startTime;
-    }
-
-    /**
-     * Returns the duration of the appointment in minutes.
-     *
-     * @return the duration in minutes
-     */
-    public int getDurationMinutes() {
-        return durationMinutes;
-    }
-
-    /**
-     * Returns the reason for the appointment.
-     *
-     * @return the reason
-     */
-    public String getReason() {
-        return reason;
-    }
-
-    /**
-     * Returns the patient who booked the appointment, or null if unbooked.
-     *
-     * @return the patient or null
-     */
-    public Patient getPatient() {
-        return patient;
-    }
-
-    /**
-     * Returns the current status of the appointment (e.g., "Available", "Booked").
-     *
-     * @return the status
-     */
-    public String getStatus() {
-        return status;
-    }
-
-    /**
-    * Checks if the appointment is upcoming (booked and in the future).
-    *
-    * @return true if the appointment is upcoming, false otherwise
-    */
-    public boolean isUpcoming() {
-        return "Booked".equals(status) && startTime.isAfter(java.time.LocalDateTime.now());
-    }
-
-    /**
-    * Checks if the appointment is in the past or cancelled.
-    *
-    * @return true if the appointment is previous, false otherwise
-    */
-    public boolean isPrevious() {
-        return startTime.isBefore(java.time.LocalDateTime.now()) || 
-           status.contains("Cancelled") || 
-           "Attended".equals(status);
-    }
-
-    /**
-    * Gets the formatted date and time for display.
-    *
-    * @return formatted date and time string
-    */
-    public String getFormattedDateTime() {
-        return startTime.format(java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy hh:mm a"));
-    }
-
-    /**
-     * Sets the reason for the appointment.
-     *
-     * @param reason the reason to set
-     */
-    public void setReason(String reason) {
-        this.reason = reason;
-    }
-
-    // region add from feature 4 and 5
-    @OneToMany(mappedBy = "appointment")
-    private Set<Notification> reminders = new HashSet<>();
-    
-    @Embedded
-    private TimeSlot allocatedSlot;
-    // endregion
 }
