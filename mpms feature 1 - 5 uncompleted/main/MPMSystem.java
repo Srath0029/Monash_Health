@@ -667,7 +667,7 @@ private static void manageClinics() {
     }
 }
 
-// 预约管理完整实现
+// Complete implementation of appointment management
 private static void manageAppointments() {
     while (true) {
         System.out.println("\n=== Appointment Operations ===");
