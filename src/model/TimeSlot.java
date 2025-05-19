@@ -1,14 +1,14 @@
-package model;
+package mpms.entity;
 
 /**
- * Simple Time Period Model: For Reporting Peak HourStatistics
+ * Simple Time Period Model: For Reporting Peak Hour Statistics
  */
 public class TimeSlot {
     private int hour;
     private int count;
 
     public TimeSlot(int hour, int count) {
-        this.hour  = hour;
+        this.hour = hour;
         this.count = count;
     }
 
@@ -19,6 +19,6 @@ public class TimeSlot {
 
     @Override
     public String toString() {
-        return String.format("%02d:00 - %02d:00 (%d)", hour, (hour+1)%24, count);
+        return String.format("%02d:00 - %02d:00 (%d)", hour, (hour + 1) % 24, count);
     }
 }
