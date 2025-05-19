@@ -459,4 +459,23 @@ public class MPMSystem {
             }
         }
     }
+
+    /**
+    * Shows detailed information about an appointment.
+    *
+    * @param appointment the appointment to show details for
+    */
+    private static void showAppointmentDetails(Appointment appointment) {
+        System.out.println("\n=== Appointment Details ===");
+        System.out.println("Clinic Name: " + appointment.getClinic().getName());
+        System.out.println("GP Name: " + appointment.getGp().getName());
+        System.out.println("Date & Time: " + appointment.getFormattedDateTime());
+        System.out.println("Clinic Suburb: " + appointment.getClinic().getSuburb());
+        System.out.println("Reason for Visit: " + appointment.getReason());
+        System.out.println("Duration: " + appointment.getDurationMinutes() + " minutes");
+        System.out.println("Status: " + appointment.getStatus());
+        System.out.println("---------------------------------------------------------------------------------");
+        System.out.print("Press Enter to continue...");
+        scanner.nextLine();
+    }
 }
