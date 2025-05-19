@@ -408,4 +408,55 @@ public class MPMSystem {
             }
         }
     }
+
+    /**
+    * Shows previous appointments for the patient.
+    *
+    * @param patient the patient
+    */
+    private static void showPreviousAppointments(Patient patient) {
+        List<Appointment> previousAppointments = appController.getPreviousAppointments(patient);
+
+        if (previousAppointments.isEmpty()) {
+            System.out.println("\n=== Previous Appointments ===");
+            System.out.println("You have no previous appointments.");
+            System.out.print("Press Enter to continue...");
+            scanner.nextLine();
+            return;
+        }
+
+        while (true) {
+            System.out.println("\n=== Previous Appointments ===");
+            for (int i = 0; i < previousAppointments.size(); i++) {
+                Appointment appt = previousAppointments.get(i);
+                System.out.printf("[%d] Clinic: %s | GP: %s\n    Date: %s | Duration: %d minutes\n    Status: %s | Suburb: %s\n",
+                        i + 1,
+                        appt.getClinic().getName(),
+                        appt.getGp().getName(),
+                        appt.getFormattedDateTime(),
+                        appt.getDurationMinutes(),
+                        appt.getStatus().toUpperCase(),
+                        appt.getClinic().getSuburb());
+            }
+            System.out.println("---------------------------------------------------------------------------------");
+            System.out.println("[D] View appointment details | [B] Back to My Appointments");
+            System.out.print("Enter appointment number to view details or choose option [D,B]: ");
+
+            String input = scanner.nextLine().trim();
+            if (input.equalsIgnoreCase("B")) {
+                break;
+            }
+
+            try {
+                int index = Integer.parseInt(input) - 1;
+                if (index >= 0 && index < previousAppointments.size()) {
+                    showAppointmentDetails(previousAppointments.get(index));
+                } else {
+                    System.out.println("Invalid appointment number.");
+                }
+            } catch (NumberFormatException e) {
+                System.out.println("Invalid input. Please enter a number or B.");
+            }
+        }
+    }
 }
