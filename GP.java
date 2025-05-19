@@ -1,28 +1,36 @@
 // GP.java
+import java.util.List;
+
 public class GP {
     private String name;
-    private String clinic;
-    private String suburb;
-    private int capacity;
+    private String email;
+    private List<String> clinics;
+    private String specialisation;
+    private List<String> daysOff;
+    private int slotCapacity;
 
-    public GP(String name, String clinic, String suburb, int capacity) {
+    public GP(String name, String email, List<String> clinics, String specialisation, List<String> daysOff, int slotCapacity) {
         this.name = name;
-        this.clinic = clinic;
-        this.suburb = suburb;
-        this.capacity = capacity;
+        this.email = email;
+        this.clinics = clinics;
+        this.specialisation = specialisation;
+        this.daysOff = daysOff;
+        this.slotCapacity = slotCapacity;
     }
 
     public String getName() { return name; }
-    public String getSuburb() { return suburb; }
-    public int getCapacity() { return capacity; }
+    public String getEmail() { return email; }
+    public List<String> getClinics() { return clinics; }
+    public String getSpecialisation() { return specialisation; }
+    public List<String> getDaysOff() { return daysOff; }
+    public int getSlotCapacity() { return slotCapacity; }
 
-    public void setCapacity(int capacity) {
-        this.capacity = capacity;
-    }
+    public void setSlotCapacity(int cap) { this.slotCapacity = cap; }
 
     @Override
     public String toString() {
-        return name + " | Clinic: " + clinic + " | Suburb: " + suburb + " | Slots: " + capacity;
+        return name + " (" + specialisation + ") | Clinics: " + clinics + " | Slots: " + slotCapacity;
     }
 }
+
 
