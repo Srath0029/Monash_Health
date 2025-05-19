@@ -478,4 +478,84 @@ public class MPMSystem {
         System.out.print("Press Enter to continue...");
         scanner.nextLine();
     }
+
+    /**
+    * Handles appointment cancellation screen.
+    *
+    * @param patient the patient requesting cancellation
+    */
+    private static void cancelAppointmentScreen(Patient patient) {
+        List<Appointment> upcomingAppointments = appController.getUpcomingAppointments(patient);
+
+        if (upcomingAppointments.isEmpty()) {
+            System.out.println("\n=== Cancel Appointment ===");
+            System.out.println("You have no upcoming appointments to cancel.");
+            System.out.print("Press Enter to continue...");
+            scanner.nextLine();
+            return;
+        }
+
+        while (true) {
+            System.out.println("\n=== Cancel Appointment ===");
+            System.out.println("Your upcoming appointments:");
+            for (int i = 0; i < upcomingAppointments.size(); i++) {
+                Appointment appt = upcomingAppointments.get(i);
+                System.out.printf("[%d] Clinic: %s | GP: %s\n    Date: %s | Duration: %d minutes\n    Status: %s | Suburb: %s\n",
+                        i + 1,
+                        appt.getClinic().getName(),
+                        appt.getGp().getName(),
+                        appt.getFormattedDateTime(),
+                        appt.getDurationMinutes(),
+                        appt.getStatus().toUpperCase(),
+                        appt.getClinic().getSuburb());
+            }
+            System.out.println("---------------------------------------------------------------------------------");
+            System.out.println("[B] Back to My Appointments");
+            System.out.print("Enter appointment number to cancel or B to return: ");
+
+            String input = scanner.nextLine().trim();
+            if (input.equalsIgnoreCase("B")) {
+                break;
+            }
+
+            try {
+                int index = Integer.parseInt(input) - 1;
+                if (index >= 0 && index < upcomingAppointments.size()) {
+                    Appointment selectedAppointment = upcomingAppointments.get(index);
+                
+                    System.out.print("Are you sure you want to cancel this appointment? (Y/N): ");
+                    String confirmation = scanner.nextLine().trim();
+                
+                    if (confirmation.equalsIgnoreCase("Y")) {
+                        CancellationResult result = appController.cancelAppointment(selectedAppointment, patient);
+                    
+                        if (result.isSuccess()) {
+                            System.out.println("\nSUCCESS: " + result.getMessage());
+                            if (result.isLateCancellation()) {
+                                System.out.println("WARNING: This was a late cancellation. Future booking restrictions may apply.");
+                            }
+                            System.out.print("Press Enter to continue...");
+                            scanner.nextLine();
+                            // Refresh the list after cancellation
+                            upcomingAppointments = appController.getUpcomingAppointments(patient);
+                            if (upcomingAppointments.isEmpty()) {
+                                System.out.println("You have no more upcoming appointments to cancel.");
+                                break;
+                            }
+                        } else {
+                            System.out.println("\nERROR: " + result.getMessage());
+                            System.out.print("Press Enter to continue...");
+                            scanner.nextLine();
+                        }
+                    } else {
+                        System.out.println("Cancellation aborted.");
+                    }
+                } else {
+                    System.out.println("Invalid appointment number.");
+                }
+            } catch (NumberFormatException e) {
+                System.out.println("Invalid input. Please enter a number or B.");
+            }
+        }
+    }
 }
