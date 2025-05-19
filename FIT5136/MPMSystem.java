@@ -359,38 +359,52 @@ public class MPMSystem {
     }
 
     /**
-    * Show patient's appointments screen with enhanced functionality
-    * @param patient patient
+    * Shows upcoming appointments for the patient.
+    *
+    * @param patient the patient
     */
-    private static void showMyAppointments(Patient patient) {
+    private static void showUpcomingAppointments(Patient patient) {
+        List<Appointment> upcomingAppointments = appController.getUpcomingAppointments(patient);
+
+        if (upcomingAppointments.isEmpty()) {
+            System.out.println("\n=== Upcoming Appointments ===");
+            System.out.println("You have no upcoming appointments.");
+            System.out.print("Press Enter to continue...");
+            scanner.nextLine();
+            return;
+        }
+
         while (true) {
-            System.out.println("=================================================");
-            System.out.println("My Appointments");
-            System.out.println("=================================================");
-            System.out.println("[1] Review Upcoming Appointments");
-            System.out.println("[2] Review Previous Appointments");
-            System.out.println("[3] Cancel Appointment");
-            System.out.println("[B] Back to Patient Dashboard");
-            System.out.print("Enter your choice [1-3] or B: ");
+            System.out.println("\n=== Upcoming Appointments ===");
+            for (int i = 0; i < upcomingAppointments.size(); i++) {
+                Appointment appt = upcomingAppointments.get(i);
+                System.out.printf("[%d] Clinic: %s | GP: %s\n    Date: %s | Duration: %d minutes\n    Status: %s | Suburb: %s\n",
+                        i + 1,
+                        appt.getClinic().getName(),
+                        appt.getGp().getName(),
+                        appt.getFormattedDateTime(),
+                        appt.getDurationMinutes(),
+                        appt.getStatus().toUpperCase(),
+                        appt.getClinic().getSuburb());
+            }
+            System.out.println("---------------------------------------------------------------------------------");
+            System.out.println("[D] View appointment details | [B] Back to My Appointments");
+            System.out.print("Enter appointment number to view details or choose option [D,B]: ");
 
-            String choice = scanner.nextLine().trim();
-
-            if (choice.equalsIgnoreCase("B")) {
+            String input = scanner.nextLine().trim();
+            if (input.equalsIgnoreCase("B")) {
                 break;
             }
 
-            switch (choice) {
-                case "1":
-                    showUpcomingAppointments(patient);
-                    break;
-                case "2":
-                    showPreviousAppointments(patient);
-                    break;
-                case "3":
-                    cancelAppointmentScreen(patient);
-                    break;
-                default:
-                    System.out.println("Invalid choice. Please enter 1-3 or B.");
+            try {
+                int index = Integer.parseInt(input) - 1;
+                if (index >= 0 && index < upcomingAppointments.size()) {
+                    showAppointmentDetails(upcomingAppointments.get(index));
+                } else {
+                    System.out.println("Invalid appointment number.");
+                }
+            } catch (NumberFormatException e) {
+                System.out.println("Invalid input. Please enter a number or B.");
             }
         }
     }
