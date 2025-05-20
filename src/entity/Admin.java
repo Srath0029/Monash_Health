@@ -1,4 +1,4 @@
-package entity;
+package src.entity;
 
 /**
  * Represents system administrator with extended privileges

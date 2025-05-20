@@ -1,4 +1,4 @@
-package entity;
+package src.entity;
 
 /**
  * Abstract base class representing a general user with common attributes.

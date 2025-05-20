@@ -1,4 +1,4 @@
-package entity; // package entity;
+package src.entity; // package entity;
 /**
  * The Constants class stores common constant values used in the application,
  * such as default credentials for admin and patient users.

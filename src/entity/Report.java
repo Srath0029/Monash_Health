@@ -1,4 +1,4 @@
-package entity;
+package src.entity;
 
 import repository.AppointmentRepository;
 import service.ReportService;

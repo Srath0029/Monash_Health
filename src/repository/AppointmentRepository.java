@@ -1,6 +1,6 @@
-package repository;
+package src.repository;
 
-import entity.Appointment;
+import src.entity.Appointment;
 
 import java.io.BufferedReader;
 import java.io.IOException;

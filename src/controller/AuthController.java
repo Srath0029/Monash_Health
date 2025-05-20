@@ -1,4 +1,4 @@
-package controller; 
+package src.controller; 
 
 import java.util.HashMap;
 
@@ -6,7 +6,7 @@ import java.util.HashMap;
  * AuthController handles user authentication and manages a list of registered users.
  */
 public class AuthController {
-    private HashMap<String, User> users = new HashMap<>();
+    private HashMap<String, src.entity.User> users = new HashMap<>();
 
     /**
      * Constructs an AuthController and initializes some default users.

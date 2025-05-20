@@ -1,4 +1,4 @@
-package entity;
+package src.entity;
 
 /**
  * Simple Time Period Model: For Reporting Peak Hour Statistics

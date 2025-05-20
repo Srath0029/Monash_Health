@@ -1,14 +1,54 @@
-package main;
+package src.main;
 
-import java.time.LocalDateTime;
+import src.entity.Appointment;
+import src.entity.Report;
+import src.entity.AppointmentDistributionReport;
+import src.repository.AppointmentRepository;
+import src.service.ReportService;
+import src.service.CsvExporter;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeParseException;
 import java.util.List;
+import java.util.Optional;
 import java.util.Scanner;
+import java.util.stream.Stream;
+import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.Arrays;
 
 public class MPMSystem {
-    private static AuthController authController = new AuthController();
-    private static ApplicationController appController = new ApplicationController(ListOfClinics.createClinics());
+    private static List<src.entity.Clinic> clinics = new ArrayList<>(Arrays.asList(
+        new src.entity.Clinic(
+            "CL-001", 
+            "Main Clinic",
+            "Melbourne",
+            List.of("General Practice"),
+            "Mon-Fri 9AM-5PM"
+        ),
+        new src.entity.Clinic(
+            "CL-002",
+            "Children's Clinic", 
+            "Clayton",
+            List.of("Pediatrics"),
+            "Mon-Sat 8AM-6PM"
+        )
+    ));
+
+    private static src.controller.ApplicationController appController;
     private static Scanner scanner = new Scanner(System.in);
 
+
+    static {
+        clinics = new ArrayList<>();
+        clinics.add(new Clinic("CL-001", "Main Clinic", "Melbourne", "General", "Mon-Fri 9-5"));
+        clinics.add(new Clinic("CL-002", "Children's Clinic", "Clayton", "Pediatrics", "Mon-Sat 8-6"));
+        appController = new ApplicationController(clinics);
+    }
     /**
      * Main method.
      * @param args
@@ -51,6 +91,8 @@ public class MPMSystem {
      * Show the login screen.
      */
     private static void loginScreen() {
+        
+        AuthController authController = new AuthController(); 
         while (true) {
             System.out.println("---------------------------------------------------------------------------------");
             System.out.println("LOGIN");
@@ -70,8 +112,8 @@ public class MPMSystem {
             if (user instanceof Admin) {
                 System.out.println("Administrator logged in. No further interface implemented.\n");
                 break;
-            } else if (user instanceof Patient) {
-                patientDashboard( (Patient) user);
+            } else if (user instanceof entity.Patient) {
+                patientDashboard((entity.Patient) user);
                 break;
             } else {
                 System.out.println("Unknown user type.\n");
@@ -122,7 +164,7 @@ public class MPMSystem {
      * Show the appointment booking screen.
      * @param patient patient
      */
-    private static void appointmentBooking(Patient patient) {
+    private static void appointmentBooking(entity.Patient patient) {
         LocalDateTime filterDate = LocalDateTime.now().plusDays(1).withHour(0).withMinute(0).withSecond(0).withNano(0);
         String filterGP = null;
         String filterSuburb = null;
@@ -383,7 +425,7 @@ public class MPMSystem {
                         appt.getClinic().getName(),
                         appt.getGp().getName(),
                         appt.getFormattedDateTime(),
-                        appt.getDurationMinutes(),
+                        appt.getDuration(), 
                         appt.getStatus().toUpperCase(),
                         appt.getClinic().getSuburb());
             }
@@ -591,7 +633,11 @@ private static void adminDashboard(Admin admin) {
  */
 private static void generateReport(String reportType) {
     try {
-        Path csvPath = Paths.get("mpms feature 1 - 5 uncompleted/data/appointments.csv");
+        Path csvPath = Paths.get("../data/appointments.csv");
+        if (!Files.exists(csvPath)) {
+            System.out.println("CSV file path configuration error, current path:" + csvPath.toAbsolutePath());
+            return;
+        }
         List<Appointment> appointments = new AppointmentRepository(csvPath.toString()).loadAll();
         ReportService service = new ReportService(appointments);
 
@@ -711,3 +757,10 @@ private static void manageAppointments() {
         }
     }
 }
+
+BufferedReader reader = new BufferedReader(
+    new InputStreamReader(
+        new FileInputStream("../data/appointments.csv"),
+        StandardCharsets.UTF_8  
+    )
+);

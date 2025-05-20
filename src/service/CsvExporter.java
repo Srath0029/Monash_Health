@@ -1,6 +1,6 @@
-package service;
+package src.service;
 
-import entity.*;
+import src.entity.*;
 import java.nio.file.Path;
 import java.io.BufferedWriter;
 import java.nio.file.Files;
@@ -31,12 +31,12 @@ public class CsvExporter {
     }
 
     public static void exportReasonReport(AppointmentDistributionReport dr, Path outFile) throws Exception {
-        try (BufferedWriter bw = Files.newBufferedWriter(outFile)) {
-            bw.write("Reason,Percentage"); bw.newLine();
-            for (Map.Entry<String, Double> e : dr.getReasonPercentages().entrySet()) {
-                bw.write(String.format("%s,%.2f%%", e.getKey(), e.getValue()));
-                bw.newLine();
-            }
+   
+        BufferedWriter bw = Files.newBufferedWriter(outFile, StandardCharsets.UTF_8);
+        bw.write("Reason,Percentage"); bw.newLine();
+        for (Map.Entry<String, Double> e : dr.getReasonPercentages().entrySet()) {
+            bw.write(String.format("%s,%.2f%%", e.getKey(), e.getValue()));
+            bw.newLine();
         }
     }
 }

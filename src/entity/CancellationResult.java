@@ -1,4 +1,4 @@
-package entity; // package entity;
+package src.entity; // package entity;
 /**
  * Represents the result of an appointment cancellation operation.
  */

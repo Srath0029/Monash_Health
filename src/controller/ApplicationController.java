@@ -1,23 +1,21 @@
-package controller; 
+package src.controller; 
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
+import static java.util.Collections.unmodifiableList;
 
 /**
  * The ApplicationController class is responsible for managing clinics and appointments.
  */
 public class ApplicationController {
-    private List<Clinic> clinics;
+    private final List<Clinic> clinics;
 
-    /**
-     * Constructs an ApplicationController with the provided list of clinics.
-     *
-     * @param clinics the list of clinics managed by the application
-     */
     public ApplicationController(List<Clinic> clinics) {
-        this.clinics = clinics;
+        this.clinics = new ArrayList<>(clinics);
     }
+}
 
     /**
      * Returns a list of available appointments that match the given filters.
@@ -77,7 +75,7 @@ public class ApplicationController {
      * @param patient the patient who wants to book the appointment
      * @return true if the appointment was successfully booked, false otherwise
      */
-    public boolean bookAppointment(Appointment appt, Patient patient) {
+    public boolean bookAppointment(model.Appointment appt, model.Patient patient) {
         LocalDateTime now = LocalDateTime.now();
         if (appt.isAvailable() && appt.getStartTime().isAfter(now.plusHours(2))) {
             if (hasConflict(patient, appt.getStartTime(), appt.getDurationMinutes())) {
@@ -189,7 +187,7 @@ public class ApplicationController {
     * @param index the index in the upcoming appointments list
     * @return the appointment if found, null otherwise
     */
-    public Appointment getUpcomingAppointmentByIndex(Patient patient, int index) {
+    public Appointment getUpcomingAppointmentByIndex(model.Patient patient, int index) {
         List<Appointment> upcoming = getUpcomingAppointments(patient);
         if (index >= 0 && index < upcoming.size()) {
             return upcoming.get(index);
