@@ -1,0 +1,6 @@
+AppointmentID,PatientID,GPName,ClinicSuburb,Date,Time,Duration,Reason,Status
+A0001,P0001,Dr. Smith,Clayton,2025-01-15,9:00,30,General Consultation,Completed
+A0002,P0002,Dr. Lee,Caulfield,2025-02-03,10:15,45,Vaccination,Scheduled
+A0003,P0003,Dr. Patel,Clayton,2025-03-22,14:00,60,Specialist Referral,Completed
+A0004,P0004,Dr. Smith,Clayton,2025-04-10,11:30,30,Chronic Condition Management,Completed
+A0005,P0005,Dr. Lee,Caulfield,2025-05-05,16:00,30,Mental Health Consultation,Completed
