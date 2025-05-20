@@ -1,7 +1,6 @@
-// src/main/java/mpms/repository/AppointmentRepository.java
-package repository;
+package src.repository;
 
-import model.Appointment;
+import src.entity.Appointment;
 
 import java.io.BufferedReader;
 import java.io.IOException;

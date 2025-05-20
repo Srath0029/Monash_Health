@@ -1,6 +1,6 @@
-package repository;
+package src.repository;
 
-import model.Clinic;
+import src.entity.Clinic;
 import java.io.*;
 import java.nio.file.*;
 import java.util.*;

@@ -1,9 +1,9 @@
-package service;
+package src.service;
 
-import model.Appointment;
-import model.Report;
-import model.AppointmentDistributionReport;
-import model.TimeSlot;
+import src.entity.Appointment;
+import src.entity.Report;
+import src.entity.AppointmentDistributionReport;
+import src.entity.TimeSlot;
 
 import java.time.LocalDate;
 import java.util.*;
