@@ -562,156 +562,157 @@ public class MPMSystem {
             }
         }
     }
-}
 
-// Admin dashboard implementation
-private static void adminDashboard(Admin admin) {
-    while (true) {
-        System.out.println("\n=== Administrator Dashboard ===");
-        System.out.println("[1] Generate Clinic Report");
-        System.out.println("[2] Generate Visit Reason Report");
-        System.out.println("[B] Return to Main Menu");
-        System.out.print("Please select an option: ");
-        
-        String choice = scanner.nextLine().trim().toUpperCase();
-        
-        if (choice.equals("B")) {
-            System.out.println("Returning to main menu...");
-            break;
-        }
-        
-        // Handle report generation
-        if (choice.equals("1") || choice.equals("2")) {
-            generateReport(choice);
-        } else {
-            System.out.println("Invalid selection. Please try again.");
-        }
-    }
-}
 
-/**
- * Generates reports based on user selection
- * @param reportType 1 for Clinic Report, 2 for Reason Report
- */
-private static void generateReport(String reportType) {
-    try {
-        Path csvPath = Paths.get("mpms feature 1 - 5 uncompleted/data/appointments.csv");
-        List<Appointment> appointments = new AppointmentRepository(csvPath.toString()).loadAll();
-        ReportService service = new ReportService(appointments);
-
-        if (reportType.equals("1")) {
-            // Clinic report logic
-            System.out.print("Enter Clinic ID: ");
-            String clinicId = scanner.nextLine().trim();
-            LocalDate start = readDate(scanner, "Start Date (yyyy-MM-dd): ");
-            LocalDate end = readDate(scanner, "End Date (yyyy-MM-dd): ");
+    // Admin dashboard implementation
+    private static void adminDashboard(Admin admin) {
+        while (true) {
+            System.out.println("\n=== Administrator Dashboard ===");
+            System.out.println("[1] Generate Clinic Report");
+            System.out.println("[2] Generate Visit Reason Report");
+            System.out.println("[B] Return to Main Menu");
+            System.out.print("Please select an option: ");
             
-            Report report = service.generateClinicReport(clinicId, start, end);
-            CsvExporter.exportClinicReport(report, Paths.get("clinic_report.csv"));
-        } else {
-            // Reason report logic
-            LocalDate start = readDate(scanner, "Start Date (yyyy-MM-dd): ");
-            LocalDate end = readDate(scanner, "End Date (yyyy-MM-dd): ");
+            String choice = scanner.nextLine().trim().toUpperCase();
             
-            AppointmentDistributionReport report = service.generateReasonReport(start, end);
-            CsvExporter.exportReasonReport(report, Paths.get("reason_report.csv"));
-        }
-        System.out.println("\nReport generated successfully!");
-    } catch (Exception e) {
-        System.err.println("Error generating report: " + e.getMessage());
-    }
-}
-
-// Complete Implementation of Clinic Management
-private static void manageClinics() {
-    while (true) {
-        System.out.println("\n=== Clinic Management ===");
-        System.out.println("[1] Add New Clinic");
-        System.out.println("[2] Update Services");
-        System.out.println("[3] Remove Clinic");
-        System.out.println("[B] Back");
-        System.out.print("Enter choice: ");
-        
-        String option = scanner.nextLine().trim().toUpperCase();
-
-        switch (option) {
-            case "1":
-                System.out.print("Clinic Name: ");
-                String name = scanner.nextLine();
-                System.out.print("Suburb: ");
-                String suburb = scanner.nextLine();
-                System.out.print("Services (comma-separated): ");
-                String services = scanner.nextLine();
-                System.out.print("Operating Hours: ");
-                String hours = scanner.nextLine();
-                adminManager.addClinic(new Clinic(name, suburb, services, hours));
-                System.out.println("Clinic successfully registered");
+            if (choice.equals("B")) {
+                System.out.println("Returning to main menu...");
                 break;
-            case "2":
-                System.out.print("Clinic Name to Update: ");
-                String clinicName = scanner.nextLine();
-                System.out.print("New Service List: ");
-                String newServices = scanner.nextLine();
-                System.out.print("Updated Hours: ");
-                String newHours = scanner.nextLine();
-                adminManager.updateClinic(clinicName, newServices, newHours);
-                System.out.println("Clinic details updated");
-                break;
-            case "3":
-                System.out.print("Clinic Name to Remove: ");
-                String clinicToRemove = scanner.nextLine();
-                adminManager.deleteClinic(clinicToRemove);
-                System.out.println(clinicToRemove + " clinic removed");
-                break;
-            case "B":
-                return;
-            default:
-                System.out.println("Invalid option");
+            }
+            
+            // Handle report generation
+            if (choice.equals("1") || choice.equals("2")) {
+                generateReport(choice);
+            } else {
+                System.out.println("Invalid selection. Please try again.");
+            }
         }
     }
-}
 
-// Complete implementation of appointment management
-private static void manageAppointments() {
-    while (true) {
-        System.out.println("\n=== Appointment Operations ===");
-        System.out.println("[1] Create New Appointment");
-        System.out.println("[2] Cancel Appointment");
-        System.out.println("[3] View All Appointments");
-        System.out.println("[B] Back");
-        System.out.print("Select operation: ");
-        
-        String choice = scanner.nextLine().trim().toUpperCase();
+    /**
+     * Generates reports based on user selection
+     * @param reportType 1 for Clinic Report, 2 for Reason Report
+     */
+    private static void generateReport(String reportType) {
+        try {
+            Path csvPath = Paths.get("mpms feature 1 - 5 uncompleted/data/appointments.csv");
+            List<Appointment> appointments = new AppointmentRepository(csvPath.toString()).loadAll();
+            ReportService service = new ReportService(appointments);
 
-        switch (choice) {
-            case "1":
-                System.out.print("Patient Name: ");
-                String patient = scanner.nextLine();
-                System.out.print("GP Name: ");
-                String gpName = scanner.nextLine();
-                GP selectedGP = adminManager.findGPByName(gpName);
-                if (selectedGP == null) {
-                    System.out.println("GP not found");
+            if (reportType.equals("1")) {
+                // Clinic report logic
+                System.out.print("Enter Clinic ID: ");
+                String clinicId = scanner.nextLine().trim();
+                LocalDate start = readDate(scanner, "Start Date (yyyy-MM-dd): ");
+                LocalDate end = readDate(scanner, "End Date (yyyy-MM-dd): ");
+                
+                Report report = service.generateClinicReport(clinicId, start, end);
+                CsvExporter.exportClinicReport(report, Paths.get("clinic_report.csv"));
+            } else {
+                // Reason report logic
+                LocalDate start = readDate(scanner, "Start Date (yyyy-MM-dd): ");
+                LocalDate end = readDate(scanner, "End Date (yyyy-MM-dd): ");
+                
+                AppointmentDistributionReport report = service.generateReasonReport(start, end);
+                CsvExporter.exportReasonReport(report, Paths.get("reason_report.csv"));
+            }
+            System.out.println("\nReport generated successfully!");
+        } catch (Exception e) {
+            System.err.println("Error generating report: " + e.getMessage());
+        }
+    }
+
+    // Complete Implementation of Clinic Management
+    private static void manageClinics() {
+        while (true) {
+            System.out.println("\n=== Clinic Management ===");
+            System.out.println("[1] Add New Clinic");
+            System.out.println("[2] Update Services");
+            System.out.println("[3] Remove Clinic");
+            System.out.println("[B] Back");
+            System.out.print("Enter choice: ");
+            
+            String option = scanner.nextLine().trim().toUpperCase();
+
+            switch (option) {
+                case "1":
+                    System.out.print("Clinic Name: ");
+                    String name = scanner.nextLine();
+                    System.out.print("Suburb: ");
+                    String suburb = scanner.nextLine();
+                    System.out.print("Services (comma-separated): ");
+                    String services = scanner.nextLine();
+                    System.out.print("Operating Hours: ");
+                    String hours = scanner.nextLine();
+                    adminManager.addClinic(new Clinic(name, suburb, services, hours));
+                    System.out.println("Clinic successfully registered");
                     break;
-                }
-                System.out.print("Appointment Time (YYYY-MM-DDTHH:MM): ");
-                LocalDateTime appTime = LocalDateTime.parse(scanner.nextLine());
-                appointmentManager.addAppointment(new Appointment(patient, selectedGP, appTime));
-                System.out.println("Appointment scheduled");
-                break;
-            case "2":
-                System.out.print("Appointment ID to Cancel: ");
-                String appId = scanner.nextLine();
-                appointmentManager.cancelAppointment(appId, LocalDateTime.now());
-                System.out.println("Appointment cancellation processed");
-                break;
-            case "3":
-                appointmentManager.listAppointments();
-                break;
-            case "B":
-                return;
-            default:
-                System.out.println("Invalid selection");
+                case "2":
+                    System.out.print("Clinic Name to Update: ");
+                    String clinicName = scanner.nextLine();
+                    System.out.print("New Service List: ");
+                    String newServices = scanner.nextLine();
+                    System.out.print("Updated Hours: ");
+                    String newHours = scanner.nextLine();
+                    adminManager.updateClinic(clinicName, newServices, newHours);
+                    System.out.println("Clinic details updated");
+                    break;
+                case "3":
+                    System.out.print("Clinic Name to Remove: ");
+                    String clinicToRemove = scanner.nextLine();
+                    adminManager.deleteClinic(clinicToRemove);
+                    System.out.println(clinicToRemove + " clinic removed");
+                    break;
+                case "B":
+                    return;
+                default:
+                    System.out.println("Invalid option");
+            }
         }
     }
-}
+
+    // Complete implementation of appointment management
+    private static void manageAppointments() {
+        while (true) {
+            System.out.println("\n=== Appointment Operations ===");
+            System.out.println("[1] Create New Appointment");
+            System.out.println("[2] Cancel Appointment");
+            System.out.println("[3] View All Appointments");
+            System.out.println("[B] Back");
+            System.out.print("Select operation: ");
+            
+            String choice = scanner.nextLine().trim().toUpperCase();
+
+            switch (choice) {
+                case "1":
+                    System.out.print("Patient Name: ");
+                    String patient = scanner.nextLine();
+                    System.out.print("GP Name: ");
+                    String gpName = scanner.nextLine();
+                    GP selectedGP = adminManager.findGPByName(gpName);
+                    if (selectedGP == null) {
+                        System.out.println("GP not found");
+                        break;
+                    }
+                    System.out.print("Appointment Time (YYYY-MM-DDTHH:MM): ");
+                    LocalDateTime appTime = LocalDateTime.parse(scanner.nextLine());
+                    appointmentManager.addAppointment(new Appointment(patient, selectedGP, appTime));
+                    System.out.println("Appointment scheduled");
+                    break;
+                case "2":
+                    System.out.print("Appointment ID to Cancel: ");
+                    String appId = scanner.nextLine();
+                    appointmentManager.cancelAppointment(appId, LocalDateTime.now());
+                    System.out.println("Appointment cancellation processed");
+                    break;
+                case "3":
+                    appointmentManager.listAppointments();
+                    break;
+                case "B":
+                    return;
+                default:
+                    System.out.println("Invalid selection");
+            }
+        }
+    }
+}   
