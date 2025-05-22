@@ -1,9 +1,4 @@
-package service;
 
-import model.Appointment;
-import model.Report;
-import model.AppointmentDistributionReport;
-import model.TimeSlot;
 
 import java.time.LocalDate;
 import java.util.*;
@@ -73,9 +68,11 @@ public class ReportService {
             .collect(Collectors.groupingBy(Appointment::getReason, Collectors.counting()));
 
         Map<String, Double> percentages = new LinkedHashMap<>();
-        counts.forEach((reason, cnt) ->
-            percentages.put(reason, cnt * 100.0 / total)
-        );
+        if (total > 0) {
+            counts.forEach((reason, count) -> 
+                percentages.put(reason, (double) count / total)
+            );
+        }
 
         return new AppointmentDistributionReport(startDate, endDate, percentages);
     }

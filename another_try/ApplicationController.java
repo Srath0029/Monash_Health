@@ -1,3 +1,5 @@
+
+
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
@@ -104,4 +106,110 @@ public class ApplicationController {
         }
         return results;
     }
+
+    /**
+    * Gets upcoming appointments for a patient.
+    *
+    * @param patient the patient whose upcoming appointments to retrieve
+    * @return a list of upcoming appointments
+    */
+    public List<Appointment> getUpcomingAppointments(Patient patient) {
+        List<Appointment> allAppointments = getAppointmentsByPatient(patient);
+        List<Appointment> upcoming = new ArrayList<>();
+    
+        for (Appointment appt : allAppointments) {
+            if (appt.isUpcoming()) {
+                upcoming.add(appt);
+            }
+        }
+    
+        // Sort by date/time
+        upcoming.sort((a1, a2) -> a1.getStartTime().compareTo(a2.getStartTime()));
+        return upcoming;
+    }
+
+    /**
+    * Gets previous (past or cancelled) appointments for a patient.
+    *
+    * @param patient the patient whose previous appointments to retrieve
+    * @return a list of previous appointments
+    */
+    public List<Appointment> getPreviousAppointments(Patient patient) {
+        List<Appointment> allAppointments = getAppointmentsByPatient(patient);
+        List<Appointment> previous = new ArrayList<>();
+    
+        for (Appointment appt : allAppointments) {
+            if (appt.isPrevious()) {
+                previous.add(appt);
+            }
+        }
+    
+        // Sort by date/time (most recent first)
+        previous.sort((a1, a2) -> a2.getStartTime().compareTo(a1.getStartTime()));
+     return previous;
+    }
+
+    /**
+    * Cancels an appointment if conditions are met.
+    *
+    * @param appointment the appointment to cancel
+    * @param patient the patient requesting cancellation
+    * @return a result object indicating success/failure and any messages
+    */
+    public CancellationResult cancelAppointment(Appointment appointment, Patient patient) {
+        // Check if appointment belongs to the patient
+        if (appointment.getPatient() == null || !appointment.getPatient().equals(patient)) {
+            return new CancellationResult(false, "You can only cancel your own appointments.");
+        }
+    
+        // Check if appointment is already cancelled or attended
+        if (appointment.getStatus().contains("Cancelled") || "Attended".equals(appointment.getStatus())) {
+            return new CancellationResult(false, "Cannot cancel this appointment. Current status: " + appointment.getStatus());
+        }
+    
+        // Check cancellation timeframe (24 hours before appointment)
+        java.time.LocalDateTime cutoffTime = appointment.getStartTime().minusHours(24);
+        java.time.LocalDateTime now = java.time.LocalDateTime.now();
+    
+        if (now.isAfter(cutoffTime)) {
+            // Late cancellation - apply penalty warning
+            appointment.cancelByPatient();
+            return new CancellationResult(true, "Appointment cancelled. Note: Late cancellation penalty may apply for future bookings.", true);
+        } else {
+            // Free cancellation
+            appointment.cancelByPatient();
+            return new CancellationResult(true, "Appointment cancelled successfully.", false);
+        }
+    }
+
+    /**
+    * Finds an appointment by its index in the patient's upcoming appointments list.
+    *
+     * @param patient the patient
+    * @param index the index in the upcoming appointments list
+    * @return the appointment if found, null otherwise
+    */
+    public Appointment getUpcomingAppointmentByIndex(Patient patient, int index) {
+        List<Appointment> upcoming = getUpcomingAppointments(patient);
+        if (index >= 0 && index < upcoming.size()) {
+            return upcoming.get(index);
+        }
+        return null;
+    }
+
+    /**
+    * Finds an appointment by its index in the patient's previous appointments list.
+    *
+    * @param patient the patient
+    * @param index the index in the previous appointments list
+    * @return the appointment if found, null otherwise
+    */
+    public Appointment getPreviousAppointmentByIndex(Patient patient, int index) {
+        List<Appointment> previous = getPreviousAppointments(patient);
+        if (index >= 0 && index < previous.size()) {
+            return previous.get(index);
+        }
+        return null;
+    }
+
 }
