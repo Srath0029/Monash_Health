@@ -1,6 +1,6 @@
-
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.Locale;
 import java.util.Scanner;
 
 public class MPMSystem {
@@ -32,9 +32,8 @@ public class MPMSystem {
                 case "1":
                     loginScreen();
                     break;
-                //
                 case "2":
-                    authController.register();
+                    System.out.println("Register function is not implemented yet.\n");
                     break;
                 case "3":
                     System.out.println("Exiting the system. Goodbye!");
@@ -92,8 +91,9 @@ public class MPMSystem {
             System.out.println("[1] Appointment Booking");
             System.out.println("[2] My Appointments");
             System.out.println("[3] Patient Profile");
+            System.out.println("[4] Inbox Centre");
             System.out.println("[B] Logout");
-            System.out.print("\nEnter your choice [1-3] or B to logout: ");
+            System.out.print("\nEnter your choice [1-4] or B to logout: ");
 
             String choice = scanner.nextLine().trim();
 
@@ -110,10 +110,11 @@ public class MPMSystem {
                     showMyAppointments(patient);
                     break;
                 case "3":
+                case "4":
                     System.out.println("Functionality not implemented yet.\n");
                     break;
                 default:
-                    System.out.println("Invalid choice. Please enter 1-3 or B.\n");
+                    System.out.println("Invalid choice. Please enter 1-4 or B.\n");
             }
         }
     }
@@ -133,7 +134,7 @@ public class MPMSystem {
             System.out.println("=================================================");
 
             System.out.printf("Current Filters:\nDate: [%s]     GP: [%s]     Suburb: [%s]\n",
-                    filterDate.toLocalDate().format(java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy")),
+                    filterDate.toLocalDate().format(java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy", Locale.ENGLISH)),
                     filterGP == null ? "All" : filterGP,
                     filterSuburb == null ? "All" : filterSuburb);
             System.out.println("\nWould you like to apply or modify filters?");
@@ -155,12 +156,10 @@ public class MPMSystem {
                     System.out.print("Enter date (dd/MM/yyyy): ");
                     String dateInput = scanner.nextLine().trim();
                     try {
-                        filterDate = LocalDateTime.parse(dateInput + " 00:00", 
-                            DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm"));
-                        } catch (DateTimeParseException e) {
-                            System.out.println("Invalid date format. Please use day/month/year format (e.g. 25/12/2023)");
-                            continue;
-                        }
+                        filterDate = LocalDateTime.parse(dateInput + " 00:00", java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm", Locale.ENGLISH));
+                    } catch (Exception e) {
+                        System.out.println("Invalid date format.");
+                    }
                     break;
                 case "2":
                     System.out.print("Enter GP name (or 'All'): ");
@@ -214,8 +213,8 @@ public class MPMSystem {
 
             for (int i = 0; i < available.size(); i++) {
                 Appointment appt = available.get(i);
-                String apptDate = appt.getStartTime().format(java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy"));
-                String apptTime = appt.getStartTime().format(java.time.format.DateTimeFormatter.ofPattern("hh:mm a"));
+                String apptDate = appt.getStartTime().format(java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy", Locale.ENGLISH));
+                String apptTime = appt.getStartTime().format(java.time.format.DateTimeFormatter.ofPattern("hh:mm a", Locale.ENGLISH));
                 System.out.printf("[%d] Clinic: %s | GP: %s\n    Date: %s | Time: %s | Duration: %d minutes\n    Status: %s | Suburb: %s\n",
                         i + 1,
                         appt.getClinic().getName(),
@@ -234,7 +233,6 @@ public class MPMSystem {
             if (choice.equalsIgnoreCase("B")) {
                 return 0;
             } else if (choice.equalsIgnoreCase("F")) {
-                // return filter
                 return 1;
             }
 
@@ -261,8 +259,8 @@ public class MPMSystem {
      * @return
      */
     private static boolean confirmAndBookAppointment(Patient patient, Appointment appt) {
-        String dateStr = appt.getStartTime().format(java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy"));
-        String timeStr = appt.getStartTime().format(java.time.format.DateTimeFormatter.ofPattern("hh:mm a"));
+        String dateStr = appt.getStartTime().format(java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy", Locale.ENGLISH));
+        String timeStr = appt.getStartTime().format(java.time.format.DateTimeFormatter.ofPattern("hh:mm a", Locale.ENGLISH));
         LocalDateTime cutoffTime = appt.getStartTime().minusHours(2);
 
         System.out.println("=================================================");
@@ -273,7 +271,7 @@ public class MPMSystem {
         System.out.println("GP: " + appt.getGp().getName());
         System.out.println("Date: " + dateStr);
         System.out.println("Time: " + timeStr + " - " +
-                appt.getStartTime().plusMinutes(appt.getDurationMinutes()).format(java.time.format.DateTimeFormatter.ofPattern("hh:mm a")));
+                appt.getStartTime().plusMinutes(appt.getDurationMinutes()).format(java.time.format.DateTimeFormatter.ofPattern("hh:mm a", Locale.ENGLISH)));
         System.out.println("Duration: " + appt.getDurationMinutes() + " minutes");
         System.out.println("Suburb: " + appt.getClinic().getSuburb());
 
@@ -281,7 +279,7 @@ public class MPMSystem {
         String reason = scanner.nextLine().trim();
 
         System.out.println("Note: The cut-off time for this appointment is");
-        System.out.println("      " + cutoffTime.format(java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy hh:mm a")) +
+        System.out.println("      " + cutoffTime.format(java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy hh:mm a", Locale.ENGLISH)) +
                 " (2 hours before appointment)");
 
         System.out.print("Is this information correct? [Y/N]: ");
@@ -301,16 +299,18 @@ public class MPMSystem {
             System.out.println("GP: " + appt.getGp().getName());
             System.out.println("Date: " + dateStr);
             System.out.println("Time: " + timeStr + " - " +
-                    appt.getStartTime().plusMinutes(appt.getDurationMinutes()).format(java.time.format.DateTimeFormatter.ofPattern("hh:mm a")));
+                    appt.getStartTime().plusMinutes(appt.getDurationMinutes()).format(java.time.format.DateTimeFormatter.ofPattern("hh:mm a", Locale.ENGLISH)));
             System.out.println("Duration: " + appt.getDurationMinutes() + " minutes");
             System.out.println("Reason for Visit: " + reason);
             System.out.println();
             System.out.println("This confirmation has been sent to your email:");
             System.out.println(patient.getEmail());
             System.out.println("=================================================");
-            String input;
+            System.out.println("please enter B to return Patient Dashboard        ");
+            System.out.println("=================================================");
+            Scanner innerScanner = new Scanner(System.in);
             while (true) {
-                input = scanner.nextLine().trim();
+                String input = innerScanner.nextLine().trim();
                 if (input.equalsIgnoreCase("B")) break;
                 System.out.println("Please enter B to return to Patient Dashboard.");
             }
@@ -322,392 +322,46 @@ public class MPMSystem {
     }
 
     /**
-    * Show patient's appointments screen with enhanced functionality
-    * @param patient patient
-    */
+     * Show patient's appointments screen
+     * @param patient patient
+     */
     private static void showMyAppointments(Patient patient) {
+
+        List<Appointment> myAppointments = appController.getAppointmentsByPatient(patient);
+
+        if (myAppointments == null || myAppointments.isEmpty()) {
+            System.out.println("You have no appointments booked.");
+            return;
+        }
+
         while (true) {
             System.out.println("=================================================");
             System.out.println("My Appointments");
             System.out.println("=================================================");
-            System.out.println("[1] Review Upcoming Appointments");
-            System.out.println("[2] Review Previous Appointments");
-            System.out.println("[3] Cancel Appointment");
+
+            for (int i = 0; i < myAppointments.size(); i++) {
+                Appointment appt = myAppointments.get(i);
+                String apptDate = appt.getStartTime().format(java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy", Locale.ENGLISH));
+                String apptTime = appt.getStartTime().format(java.time.format.DateTimeFormatter.ofPattern("hh:mm a", Locale.ENGLISH));
+                System.out.printf("[%d] Clinic: %s | GP: %s\n    Date: %s | Time: %s | Duration: %d minutes\n    Status: %s | Suburb: %s\n",
+                        i + 1,
+                        appt.getClinic().getName(),
+                        appt.getGp().getName(),
+                        apptDate,
+                        apptTime,
+                        appt.getDurationMinutes(),
+                        appt.getStatus().toUpperCase(),
+                        appt.getClinic().getSuburb());
+            }
+            System.out.println("---------------------------------------------------------------------------------");
             System.out.println("[B] Back to Patient Dashboard");
-            System.out.print("Enter your choice [1-3] or B: ");
-
-            String choice = scanner.nextLine().trim();
-
-            if (choice.equalsIgnoreCase("B")) {
-                break;
-            }
-
-            switch (choice) {
-                case "1":
-                    showUpcomingAppointments(patient);
-                    break;
-                case "2":
-                    showPreviousAppointments(patient);
-                    break;
-                case "3":
-                    cancelAppointmentScreen(patient);
-                    break;
-                default:
-                    System.out.println("Invalid choice. Please enter 1-3 or B.");
-            }
-        }
-    }
-
-    /**
-    * Shows upcoming appointments for the patient.
-    *
-    * @param patient the patient
-    */
-    private static void showUpcomingAppointments(Patient patient) {
-        List<Appointment> upcomingAppointments = appController.getUpcomingAppointments(patient);
-
-        if (upcomingAppointments.isEmpty()) {
-            System.out.println("\n=== Upcoming Appointments ===");
-            System.out.println("You have no upcoming appointments.");
-            System.out.print("Press Enter to continue...");
-            scanner.nextLine();
-            return;
-        }
-
-        while (true) {
-            System.out.println("\n=== Upcoming Appointments ===");
-            for (int i = 0; i < upcomingAppointments.size(); i++) {
-                Appointment appt = upcomingAppointments.get(i);
-                System.out.printf("[%d] Clinic: %s | GP: %s\n    Date: %s | Duration: %d minutes\n    Status: %s | Suburb: %s\n",
-                        i + 1,
-                        appt.getClinic().getName(),
-                        appt.getGp().getName(),
-                        appt.getFormattedDateTime(),
-                        appt.getDurationMinutes(),
-                        appt.getStatus().toUpperCase(),
-                        appt.getClinic().getSuburb());
-            }
-            System.out.println("---------------------------------------------------------------------------------");
-            System.out.println("[D] View appointment details | [B] Back to My Appointments");
-            System.out.print("Enter appointment number to view details or choose option [D,B]: ");
+            System.out.print("Enter B to return: ");
 
             String input = scanner.nextLine().trim();
             if (input.equalsIgnoreCase("B")) {
                 break;
-            }
-
-            try {
-                int index = Integer.parseInt(input) - 1;
-                if (index >= 0 && index < upcomingAppointments.size()) {
-                    showAppointmentDetails(upcomingAppointments.get(index));
-                } else {
-                    System.out.println("Invalid appointment number.");
-                }
-            } catch (NumberFormatException e) {
-                System.out.println("Invalid input. Please enter a number or B.");
-            }
-        }
-    }
-
-    /**
-    * Shows previous appointments for the patient.
-    *
-    * @param patient the patient
-    */
-    private static void showPreviousAppointments(Patient patient) {
-        List<Appointment> previousAppointments = appController.getPreviousAppointments(patient);
-
-        if (previousAppointments.isEmpty()) {
-            System.out.println("\n=== Previous Appointments ===");
-            System.out.println("You have no previous appointments.");
-            System.out.print("Press Enter to continue...");
-            scanner.nextLine();
-            return;
-        }
-
-        while (true) {
-            System.out.println("\n=== Previous Appointments ===");
-            for (int i = 0; i < previousAppointments.size(); i++) {
-                Appointment appt = previousAppointments.get(i);
-                System.out.printf("[%d] Clinic: %s | GP: %s\n    Date: %s | Duration: %d minutes\n    Status: %s | Suburb: %s\n",
-                        i + 1,
-                        appt.getClinic().getName(),
-                        appt.getGp().getName(),
-                        appt.getFormattedDateTime(),
-                        appt.getDurationMinutes(),
-                        appt.getStatus().toUpperCase(),
-                        appt.getClinic().getSuburb());
-            }
-            System.out.println("---------------------------------------------------------------------------------");
-            System.out.println("[D] View appointment details | [B] Back to My Appointments");
-            System.out.print("Enter appointment number to view details or choose option [D,B]: ");
-
-            String input = scanner.nextLine().trim();
-            if (input.equalsIgnoreCase("B")) {
-                break;
-            }
-
-            try {
-                int index = Integer.parseInt(input) - 1;
-                if (index >= 0 && index < previousAppointments.size()) {
-                    showAppointmentDetails(previousAppointments.get(index));
-                } else {
-                    System.out.println("Invalid appointment number.");
-                }
-            } catch (NumberFormatException e) {
-                System.out.println("Invalid input. Please enter a number or B.");
-            }
-        }
-    }
-
-    /**
-    * Shows detailed information about an appointment.
-    *
-    * @param appointment the appointment to show details for
-    */
-    private static void showAppointmentDetails(Appointment appointment) {
-        System.out.println("\n=== Appointment Details ===");
-        System.out.println("Clinic Name: " + appointment.getClinic().getName());
-        System.out.println("GP Name: " + appointment.getGp().getName());
-        System.out.println("Date & Time: " + appointment.getFormattedDateTime());
-        System.out.println("Clinic Suburb: " + appointment.getClinic().getSuburb());
-        System.out.println("Reason for Visit: " + appointment.getReason());
-        System.out.println("Duration: " + appointment.getDurationMinutes() + " minutes");
-        System.out.println("Status: " + appointment.getStatus());
-        System.out.println("---------------------------------------------------------------------------------");
-        System.out.print("Press Enter to continue...");
-        scanner.nextLine();
-    }
-
-    /**
-    * Handles appointment cancellation screen.
-    *
-    * @param patient the patient requesting cancellation
-    */
-    private static void cancelAppointmentScreen(Patient patient) {
-        List<Appointment> upcomingAppointments = appController.getUpcomingAppointments(patient);
-
-        if (upcomingAppointments.isEmpty()) {
-            System.out.println("\n=== Cancel Appointment ===");
-            System.out.println("You have no upcoming appointments to cancel.");
-            System.out.print("Press Enter to continue...");
-            scanner.nextLine();
-            return;
-        }
-
-        while (true) {
-            System.out.println("\n=== Cancel Appointment ===");
-            System.out.println("Your upcoming appointments:");
-            for (int i = 0; i < upcomingAppointments.size(); i++) {
-                Appointment appt = upcomingAppointments.get(i);
-                System.out.printf("[%d] Clinic: %s | GP: %s\n    Date: %s | Duration: %d minutes\n    Status: %s | Suburb: %s\n",
-                        i + 1,
-                        appt.getClinic().getName(),
-                        appt.getGp().getName(),
-                        appt.getFormattedDateTime(),
-                        appt.getDurationMinutes(),
-                        appt.getStatus().toUpperCase(),
-                        appt.getClinic().getSuburb());
-            }
-            System.out.println("---------------------------------------------------------------------------------");
-            System.out.println("[B] Back to My Appointments");
-            System.out.print("Enter appointment number to cancel or B to return: ");
-
-            String input = scanner.nextLine().trim();
-            if (input.equalsIgnoreCase("B")) {
-                break;
-            }
-
-            try {
-                int index = Integer.parseInt(input) - 1;
-                if (index >= 0 && index < upcomingAppointments.size()) {
-                    Appointment selectedAppointment = upcomingAppointments.get(index);
-                
-                    System.out.print("Are you sure you want to cancel this appointment? (Y/N): ");
-                    String confirmation = scanner.nextLine().trim();
-                
-                    if (confirmation.equalsIgnoreCase("Y")) {
-                        CancellationResult result = appController.cancelAppointment(selectedAppointment, patient);
-                    
-                        if (result.isSuccess()) {
-                            System.out.println("\nSUCCESS: " + result.getMessage());
-                            if (result.isLateCancellation()) {
-                                System.out.println("WARNING: This was a late cancellation. Future booking restrictions may apply.");
-                            }
-                            System.out.print("Press Enter to continue...");
-                            scanner.nextLine();
-                            // Refresh the list after cancellation
-                            upcomingAppointments = appController.getUpcomingAppointments(patient);
-                            if (upcomingAppointments.isEmpty()) {
-                                System.out.println("You have no more upcoming appointments to cancel.");
-                                break;
-                            }
-                        } else {
-                            System.out.println("\nERROR: " + result.getMessage());
-                            System.out.print("Press Enter to continue...");
-                            scanner.nextLine();
-                        }
-                    } else {
-                        System.out.println("Cancellation aborted.");
-                    }
-                } else {
-                    System.out.println("Invalid appointment number.");
-                }
-            } catch (NumberFormatException e) {
-                System.out.println("Invalid input. Please enter a number or B.");
-            }
-        }
-    }
-
-
-    // Admin dashboard implementation
-    private static void adminDashboard(Admin admin) {
-        while (true) {
-            System.out.println("\n=== Administrator Dashboard ===");
-            System.out.println("[1] Generate Clinic Report");
-            System.out.println("[2] Generate Visit Reason Report");
-            System.out.println("[B] Return to Main Menu");
-            System.out.print("Please select an option: ");
-            
-            String choice = scanner.nextLine().trim().toUpperCase();
-            
-            if (choice.equals("B")) {
-                System.out.println("Returning to main menu...");
-                break;
-            }
-            
-            // Handle report generation
-            if (choice.equals("1") || choice.equals("2")) {
-                generateReport(choice);
             } else {
-                System.out.println("Invalid selection. Please try again.");
-            }
-        }
-    }
-
-    /**
-     * Generates reports based on user selection
-     * @param reportType 1 for Clinic Report, 2 for Reason Report
-     */
-    private static void generateReport(String reportType) {
-        try {
-            Path csvPath = Paths.get("mpms feature 1 - 5 uncompleted/data/appointments.csv");
-            List<Appointment> appointments = new AppointmentRepository(csvPath.toString()).loadAll();
-            ReportService service = new ReportService(appointments);
-
-            if (reportType.equals("1")) {
-                // Clinic report logic
-                System.out.print("Enter Clinic ID: ");
-                String clinicId = scanner.nextLine().trim();
-                LocalDate start = readDate(scanner, "Start Date (yyyy-MM-dd): ");
-                LocalDate end = readDate(scanner, "End Date (yyyy-MM-dd): ");
-                
-                Report report = service.generateClinicReport(clinicId, start, end);
-                CsvExporter.exportClinicReport(report, Paths.get("clinic_report.csv"));
-            } else {
-                // Reason report logic
-                LocalDate start = readDate(scanner, "Start Date (yyyy-MM-dd): ");
-                LocalDate end = readDate(scanner, "End Date (yyyy-MM-dd): ");
-                
-                AppointmentDistributionReport report = service.generateReasonReport(start, end);
-                CsvExporter.exportReasonReport(report, Paths.get("reason_report.csv"));
-            }
-            System.out.println("\nReport generated successfully!");
-        } catch (Exception e) {
-            System.err.println("Error generating report: " + e.getMessage());
-        }
-    }
-
-    // Complete Implementation of Clinic Management
-    private static void manageClinics() {
-        while (true) {
-            System.out.println("\n=== Clinic Management ===");
-            System.out.println("[1] Add New Clinic");
-            System.out.println("[2] Update Services");
-            System.out.println("[3] Remove Clinic");
-            System.out.println("[B] Back");
-            System.out.print("Enter choice: ");
-            
-            String option = scanner.nextLine().trim().toUpperCase();
-
-            switch (option) {
-                case "1":
-                    System.out.print("Clinic Name: ");
-                    String name = scanner.nextLine();
-                    System.out.print("Suburb: ");
-                    String suburb = scanner.nextLine();
-                    System.out.print("Services (comma-separated): ");
-                    String services = scanner.nextLine();
-                    System.out.print("Operating Hours: ");
-                    String hours = scanner.nextLine();
-                    adminManager.addClinic(new Clinic(name, suburb, services, hours));
-                    System.out.println("Clinic successfully registered");
-                    break;
-                case "2":
-                    System.out.print("Clinic Name to Update: ");
-                    String clinicName = scanner.nextLine();
-                    System.out.print("New Service List: ");
-                    String newServices = scanner.nextLine();
-                    System.out.print("Updated Hours: ");
-                    String newHours = scanner.nextLine();
-                    adminManager.updateClinic(clinicName, newServices, newHours);
-                    System.out.println("Clinic details updated");
-                    break;
-                case "3":
-                    System.out.print("Clinic Name to Remove: ");
-                    String clinicToRemove = scanner.nextLine();
-                    adminManager.deleteClinic(clinicToRemove);
-                    System.out.println(clinicToRemove + " clinic removed");
-                    break;
-                case "B":
-                    return;
-                default:
-                    System.out.println("Invalid option");
-            }
-        }
-    }
-
-    // Complete implementation of appointment management
-    private static void manageAppointments() {
-        while (true) {
-            System.out.println("\n=== Appointment Operations ===");
-            System.out.println("[1] Create New Appointment");
-            System.out.println("[2] Cancel Appointment");
-            System.out.println("[3] View All Appointments");
-            System.out.println("[B] Back");
-            System.out.print("Select operation: ");
-            
-            String choice = scanner.nextLine().trim().toUpperCase();
-
-            switch (choice) {
-                case "1":
-                    System.out.print("Patient Name: ");
-                    String patient = scanner.nextLine();
-                    System.out.print("GP Name: ");
-                    String gpName = scanner.nextLine();
-                    GP selectedGP = adminManager.findGPByName(gpName);
-                    if (selectedGP == null) {
-                        System.out.println("GP not found");
-                        break;
-                    }
-                    System.out.print("Appointment Time (YYYY-MM-DDTHH:MM): ");
-                    LocalDateTime appTime = LocalDateTime.parse(scanner.nextLine());
-                    appointmentManager.addAppointment(new Appointment(patient, selectedGP, appTime));
-                    System.out.println("Appointment scheduled");
-                    break;
-                case "2":
-                    System.out.print("Appointment ID to Cancel: ");
-                    String appId = scanner.nextLine();
-                    appointmentManager.cancelAppointment(appId, LocalDateTime.now());
-                    System.out.println("Appointment cancellation processed");
-                    break;
-                case "3":
-                    appointmentManager.listAppointments();
-                    break;
-                case "B":
-                    return;
-                default:
-                    System.out.println("Invalid selection");
+                System.out.println("Invalid input. Please enter B to return.");
             }
         }
     }
