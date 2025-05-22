@@ -1,4 +1,3 @@
-// package entity;
 /**
  * Represents the result of an appointment cancellation operation.
  */
