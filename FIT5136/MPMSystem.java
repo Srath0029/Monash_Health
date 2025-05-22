@@ -1,5 +1,6 @@
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.Locale;
 import java.util.Scanner;
 
 public class MPMSystem {
@@ -133,7 +134,7 @@ public class MPMSystem {
             System.out.println("=================================================");
 
             System.out.printf("Current Filters:\nDate: [%s]     GP: [%s]     Suburb: [%s]\n",
-                    filterDate.toLocalDate().format(java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy")),
+                    filterDate.toLocalDate().format(java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy", Locale.ENGLISH)),
                     filterGP == null ? "All" : filterGP,
                     filterSuburb == null ? "All" : filterSuburb);
             System.out.println("\nWould you like to apply or modify filters?");
@@ -155,7 +156,7 @@ public class MPMSystem {
                     System.out.print("Enter date (dd/MM/yyyy): ");
                     String dateInput = scanner.nextLine().trim();
                     try {
-                        filterDate = LocalDateTime.parse(dateInput + " 00:00", java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm"));
+                        filterDate = LocalDateTime.parse(dateInput + " 00:00", java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm", Locale.ENGLISH));
                     } catch (Exception e) {
                         System.out.println("Invalid date format.");
                     }
@@ -212,8 +213,8 @@ public class MPMSystem {
 
             for (int i = 0; i < available.size(); i++) {
                 Appointment appt = available.get(i);
-                String apptDate = appt.getStartTime().format(java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy"));
-                String apptTime = appt.getStartTime().format(java.time.format.DateTimeFormatter.ofPattern("hh:mm a"));
+                String apptDate = appt.getStartTime().format(java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy", Locale.ENGLISH));
+                String apptTime = appt.getStartTime().format(java.time.format.DateTimeFormatter.ofPattern("hh:mm a", Locale.ENGLISH));
                 System.out.printf("[%d] Clinic: %s | GP: %s\n    Date: %s | Time: %s | Duration: %d minutes\n    Status: %s | Suburb: %s\n",
                         i + 1,
                         appt.getClinic().getName(),
@@ -259,8 +260,8 @@ public class MPMSystem {
      * @return
      */
     private static boolean confirmAndBookAppointment(Patient patient, Appointment appt) {
-        String dateStr = appt.getStartTime().format(java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy"));
-        String timeStr = appt.getStartTime().format(java.time.format.DateTimeFormatter.ofPattern("hh:mm a"));
+        String dateStr = appt.getStartTime().format(java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy", Locale.ENGLISH));
+        String timeStr = appt.getStartTime().format(java.time.format.DateTimeFormatter.ofPattern("hh:mm a", Locale.ENGLISH));
         LocalDateTime cutoffTime = appt.getStartTime().minusHours(2);
 
         System.out.println("=================================================");
@@ -271,7 +272,7 @@ public class MPMSystem {
         System.out.println("GP: " + appt.getGp().getName());
         System.out.println("Date: " + dateStr);
         System.out.println("Time: " + timeStr + " - " +
-                appt.getStartTime().plusMinutes(appt.getDurationMinutes()).format(java.time.format.DateTimeFormatter.ofPattern("hh:mm a")));
+                appt.getStartTime().plusMinutes(appt.getDurationMinutes()).format(java.time.format.DateTimeFormatter.ofPattern("hh:mm a", Locale.ENGLISH)));
         System.out.println("Duration: " + appt.getDurationMinutes() + " minutes");
         System.out.println("Suburb: " + appt.getClinic().getSuburb());
 
@@ -279,7 +280,7 @@ public class MPMSystem {
         String reason = scanner.nextLine().trim();
 
         System.out.println("Note: The cut-off time for this appointment is");
-        System.out.println("      " + cutoffTime.format(java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy hh:mm a")) +
+        System.out.println("      " + cutoffTime.format(java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy hh:mm a", Locale.ENGLISH)) +
                 " (2 hours before appointment)");
 
         System.out.print("Is this information correct? [Y/N]: ");
@@ -299,7 +300,7 @@ public class MPMSystem {
             System.out.println("GP: " + appt.getGp().getName());
             System.out.println("Date: " + dateStr);
             System.out.println("Time: " + timeStr + " - " +
-                    appt.getStartTime().plusMinutes(appt.getDurationMinutes()).format(java.time.format.DateTimeFormatter.ofPattern("hh:mm a")));
+                    appt.getStartTime().plusMinutes(appt.getDurationMinutes()).format(java.time.format.DateTimeFormatter.ofPattern("hh:mm a", Locale.ENGLISH)));
             System.out.println("Duration: " + appt.getDurationMinutes() + " minutes");
             System.out.println("Reason for Visit: " + reason);
             System.out.println();
@@ -341,8 +342,8 @@ public class MPMSystem {
 
             for (int i = 0; i < myAppointments.size(); i++) {
                 Appointment appt = myAppointments.get(i);
-                String apptDate = appt.getStartTime().format(java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy"));
-                String apptTime = appt.getStartTime().format(java.time.format.DateTimeFormatter.ofPattern("hh:mm a"));
+                String apptDate = appt.getStartTime().format(java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy", Locale.ENGLISH));
+                String apptTime = appt.getStartTime().format(java.time.format.DateTimeFormatter.ofPattern("hh:mm a", Locale.ENGLISH));
                 System.out.printf("[%d] Clinic: %s | GP: %s\n    Date: %s | Time: %s | Duration: %d minutes\n    Status: %s | Suburb: %s\n",
                         i + 1,
                         appt.getClinic().getName(),
