@@ -308,13 +308,9 @@ public class MPMSystem {
             System.out.println("This confirmation has been sent to your email:");
             System.out.println(patient.getEmail());
             System.out.println("=================================================");
-            System.out.println("please enter B to return Patient Dashboard        ");
-            System.out.println("=================================================");
-
-            // Scanner innerScanner = new Scanner(System.in);
-            String input = scanner.nextLine().trim();
+            String input;
             while (true) {
-                String input = innerScanner.nextLine().trim();
+                input = scanner.nextLine().trim();
                 if (input.equalsIgnoreCase("B")) break;
                 System.out.println("Please enter B to return to Patient Dashboard.");
             }
@@ -715,4 +711,4 @@ public class MPMSystem {
             }
         }
     }
-}   
+}

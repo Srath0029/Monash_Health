@@ -70,6 +70,10 @@ public class AdminManager {
     public void listClinics() {
         for (Clinic c : clinicList) System.out.println(c);
     }
+
+    public static String generatePatientId() {
+        return "PT-" + System.currentTimeMillis() + "-" + (new Random().nextInt(9000) + 1000);
+    }
 }
 
 

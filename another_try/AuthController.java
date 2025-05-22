@@ -14,8 +14,27 @@ public class AuthController {
      */
     public AuthController() {
         users.put(Constants.ADMIN_EMAIL, new Admin(Constants.ADMIN_EMAIL, Constants.ADMIN_PASSWORD, "System", "Admin", "0411222333"));
-        users.put("patient1@student.monash.edu", new Patient("patient1@student.monash.edu", "Monash1234!", "John", "Doe", "0400000000", "01/01/2000", "Male", ""));
-        users.put("patient2@student.monash.edu", new Patient("patient2@student.monash.edu", "Monash1234!", "Jane", "Smith", "0400000001", "02/02/2001", "Female", ""));
+        users.put("patient1@student.monash.edu", new Patient(
+            "PT-001", // ID
+            "John Doe", // name
+            "patient1@student.monash.edu", // email
+            "Monash1234!", // password
+            "0400000000", // phone
+            "123 Street", // address
+            "MED123456", // medicareNumber
+            "12/2025" // medicareExpiry
+        ));
+
+        users.put("patient2@student.monash.edu", new Patient(
+            "PT-002",
+            "Jane Smith",
+            "patient2@student.monash.edu",
+            "Monash1234!",
+            "0400000001",
+            "456 Avenue",
+            "MED654321",
+            "06/2026"
+        ));
     }
 
     /**

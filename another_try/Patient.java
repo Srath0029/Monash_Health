@@ -11,15 +11,20 @@ public class Patient extends User {
     private LocalDate dateOfBirth;
     private String gender;
     private String address;
+    private String phone;
+    private String medicareNumber;
+    private String medicareExpiry;
+    
+    
     private List<Appointment> appointments = new ArrayList<>();
 
-    public Patient(String email, String password, String firstName, String lastName,
-                  String mobileNumber, LocalDate dateOfBirth, String gender, 
-                  String address) {
-        super(email, password, firstName, lastName, mobileNumber);
-        this.dateOfBirth = dateOfBirth;
-        this.gender = gender;
+    public Patient(String id, String name, String email, String password,
+                  String phone, String address, String medicareNumber, String medicareExpiry) {
+        super(id, name, email, password);
+        this.phone = phone;
         this.address = address;
+        this.medicareNumber = medicareNumber;
+        this.medicareExpiry = medicareExpiry;
     }
 
     // Enhanced date handling
@@ -61,5 +66,29 @@ public class Patient extends User {
 
     public void removeAppointment(Appointment appointment) {
         this.appointments.remove(appointment);
+    }
+
+    public String getPhone() {
+        return phone;
+    }
+    
+    public void setPhone(String phone) {
+        this.phone = phone;
+    }
+
+    public String getMedicareNumber() {
+        return medicareNumber;
+    }
+    
+    public void setMedicareNumber(String medicareNumber) {
+        this.medicareNumber = medicareNumber;
+    }
+
+    public String getMedicareExpiry() {
+        return medicareExpiry;
+    }
+    
+    public void setMedicareExpiry(String medicareExpiry) {
+        this.medicareExpiry = medicareExpiry;
     }
 }
