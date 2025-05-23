@@ -5,10 +5,11 @@ import java.util.List;
 import java.util.Scanner;
 
 public class MPMSystem {
+    private static List<Clinic> clinics = ListOfClinics.createClinics();
     private static AuthController authController = new AuthController();
-    private static ApplicationController appController = new ApplicationController(ListOfClinics.createClinics());
-    private static ReportController reportController = new ReportController(ListOfClinics.createClinics());
-    private static AdminController adminController = new AdminController(ListOfClinics.createClinics());
+    private static ApplicationController appController   = new ApplicationController(clinics);
+    private static ReportController      reportController = new ReportController    (clinics);
+    private static AdminController       adminController  = new AdminController     (clinics);
     private static Scanner scanner = new Scanner(System.in);
 
     /**

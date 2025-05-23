@@ -168,7 +168,7 @@ public class AdminController {
             if (current[0].getHour() >= startHour && current[0].getHour() < endHour) {
                 // Check if slot already exists
                 boolean exists = clinic.getAppointments().stream()
-                        .anyMatch(appt -> appt.getGp().equals(gp) && appt.getStartTime().equals(current));
+                        .anyMatch(appt -> appt.getGp().equals(gp) && appt.getStartTime().equals(current[0]));
 
                 if (!exists) {
                     Appointment newAppt = new Appointment(clinic, gp, current[0], durationMinutes, reason);
