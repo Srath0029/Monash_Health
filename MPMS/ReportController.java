@@ -175,7 +175,7 @@ public class ReportController {
         if (totalAppointments[0] == 0) {
             report.append("No appointments found for the specified period.\n");
         } else {
-            report.append("Total Appointments: ").append(totalAppointments).append("\n\n");
+            report.append("Total Appointments: ").append(totalAppointments[0]).append("\n\n");
             report.append("Distribution by Reason:\n");
 
             // Sort by count (descending)
